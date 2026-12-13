@@ -15,7 +15,16 @@ export default async function streamEvents({
   const { url } = config.activeUrl({ env, homeDir, fsImpl });
   if (!url) throw new Error("No API URL configured. Run: ipfix init <url>");
   const suffix = opts.hours ? `?hours=${encodeURIComponent(opts.hours)}` : "";
-  const response = await fetchImpl(joinUrl(url, `/api/events${suffix}`));
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  let response;
+  try {
+    response = await fetchImpl(joinUrl(url, `/api/events${suffix}`), {
+      signal: controller.signal,
+    });
+  } finally {
+    clearTimeout(timeout);
+  }
   if (!response.ok) throw new Error(`API request failed with HTTP ${response.status}`);
   if (!response.body?.getReader)
     throw new Error("Streaming events are unavailable in this runtime");

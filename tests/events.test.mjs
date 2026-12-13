@@ -34,6 +34,28 @@ test("reports missing configuration, failed responses, and unavailable streams",
   await expect(streamEvents(args)).rejects.toThrow("Streaming events are unavailable");
 });
 
+test("aborts event requests when response headers exceed the request timeout", async () => {
+  jest.useFakeTimers();
+  const fetchImpl = jest.fn(
+    (_url, { signal }) =>
+      new Promise((resolve, reject) =>
+        signal.addEventListener("abort", () => reject(new Error("aborted"))),
+      ),
+  );
+  const pending = streamEvents({
+    env: { IPFIX_URL: "https://api.example" },
+    fetchImpl,
+    json: true,
+    printer: { log: jest.fn() },
+    opts: {},
+    config: { activeUrl: ({ env }) => ({ url: env.IPFIX_URL }) },
+  });
+  const assertion = expect(pending).rejects.toThrow("aborted");
+  await jest.advanceTimersByTimeAsync(15000);
+  await assertion;
+  jest.useRealTimers();
+});
+
 test("prints human-readable event totals", async () => {
   const encoder = new TextEncoder();
   const values = [

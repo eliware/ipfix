@@ -15,6 +15,7 @@
 - Refine command help, option checks, JSON errors, and shell completions.
 - Document CLI findings, command defaults, options, and exit codes.
 - Apply the 15-second request timeout to initialization and hide URL credentials in CLI output.
+- Apply the 15-second request timeout while event streams connect.
 
 ## 0.1.2 — 2026-08-13
 
