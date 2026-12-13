@@ -51,6 +51,23 @@ test("prints through the supplied printer", () => {
   expect(printer.log).toHaveBeenCalledWith('{\n  "ok": true\n}');
 });
 
+test("formats config values without exposing URL credentials", () => {
+  const displayed = output.formatValue(
+    {
+      url: "https://saved:secret@api.example",
+      activeUrl: "https://user:sentinel@api.example",
+      source: "environment",
+    },
+    { json: true },
+  );
+  expect(displayed).not.toContain("sentinel");
+  expect(displayed).not.toContain("secret");
+  expect(displayed).toContain("REDACTED");
+  expect(output.formatValue({ url: "https://api.example" }, { json: true })).toContain(
+    "https://api.example",
+  );
+});
+
 test("uses the default printer", () => {
   const log = jest.spyOn(console, "log").mockImplementation(() => {});
   output.printValue("ready", {});

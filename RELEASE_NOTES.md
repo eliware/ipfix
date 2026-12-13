@@ -14,6 +14,7 @@
 - Add shared CI, npm publishing, and Knit deployment workflows for the rebuilt package.
 - Refine command help, option checks, JSON errors, and shell completions.
 - Document CLI findings, command defaults, options, and exit codes.
+- Apply the 15-second request timeout to initialization and hide URL credentials in CLI output.
 
 ## 0.1.2 — 2026-08-13
 

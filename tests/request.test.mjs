@@ -25,14 +25,20 @@ test("reads JSON and text responses and clears request timers", async () => {
   });
 });
 
-test("aborts a request after its timeout", async () => {
-  const fetchImpl = (_url, { signal }) =>
-    new Promise((resolve, reject) =>
-      signal.addEventListener("abort", () => reject(new Error("aborted"))),
-    );
-  await expect(
-    request.requestJson("https://api.example", { fetchImpl, timeoutMs: 0 }),
-  ).rejects.toThrow("aborted");
+test.each([undefined, 0])("aborts a request after timeout %s", async (timeoutMs) => {
+  jest.useFakeTimers();
+  const fetchImpl = jest.fn(
+    (_url, { signal }) =>
+      new Promise((resolve, reject) =>
+        signal.addEventListener("abort", () => reject(new Error("aborted"))),
+      ),
+  );
+  const options = timeoutMs === undefined ? { fetchImpl } : { fetchImpl, timeoutMs };
+  const pending = request.requestJson("https://api.example", options);
+  const assertion = expect(pending).rejects.toThrow("aborted");
+  await jest.advanceTimersByTimeAsync(timeoutMs ?? 15000);
+  await assertion;
+  jest.useRealTimers();
 });
 
 test("includes parsed error bodies for failed responses", async () => {

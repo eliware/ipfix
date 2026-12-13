@@ -4,7 +4,7 @@ function joinUrl(base, apiPath) {
   return `${base.replace(/\/$/, "")}/${apiPath.replace(/^\//, "")}`;
 }
 
-async function requestJson(url, { timeoutMs, fetchImpl }) {
+async function requestJson(url, { timeoutMs = 15000, fetchImpl }) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
   const started = performance.now();
