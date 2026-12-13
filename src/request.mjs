@@ -1,9 +1,10 @@
-export function joinUrl(base, apiPath) {
-  if (/^[a-z][a-z\d+.-]*:/i.test(apiPath) || apiPath.startsWith('//')) throw new Error('API paths must be relative');
-  return `${base.replace(/\/$/, '')}/${apiPath.replace(/^\//, '')}`;
+function joinUrl(base, apiPath) {
+  if (/^[a-z][a-z\d+.-]*:/i.test(apiPath) || apiPath.startsWith("//"))
+    throw new Error("API paths must be relative");
+  return `${base.replace(/\/$/, "")}/${apiPath.replace(/^\//, "")}`;
 }
 
-export async function requestJson(url, { timeoutMs = 15000, fetchImpl = fetch } = {}) {
+async function requestJson(url, { timeoutMs, fetchImpl }) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
   const started = performance.now();
@@ -11,7 +12,11 @@ export async function requestJson(url, { timeoutMs = 15000, fetchImpl = fetch } 
     const response = await fetchImpl(url, { signal: controller.signal });
     const text = await response.text();
     let body;
-    try { body = text ? JSON.parse(text) : null; } catch { body = text; }
+    try {
+      body = text ? JSON.parse(text) : null;
+    } catch {
+      body = text;
+    }
     if (!response.ok) {
       const error = new Error(`API request failed with HTTP ${response.status}`);
       error.status = response.status;
@@ -24,4 +29,8 @@ export async function requestJson(url, { timeoutMs = 15000, fetchImpl = fetch } 
   }
 }
 
-export async function requestText(url, options = {}) { return requestJson(url, options); }
+async function requestText(url, options) {
+  return requestJson(url, options);
+}
+
+export default { joinUrl, requestJson, requestText };

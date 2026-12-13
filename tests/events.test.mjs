@@ -1,0 +1,56 @@
+import { expect, jest, test } from "@jest/globals";
+import streamEvents from "../src/events.mjs";
+
+test("prints streamed event values in JSON and human-readable forms", async () => {
+  const encoder = new TextEncoder();
+  const chunks = [
+    { done: false, value: encoder.encode('data: {"totals":{"flows":2,"bytes":7}}\n\n') },
+    { done: true },
+  ];
+  const fetchImpl = jest.fn(async () => ({
+    ok: true,
+    body: { getReader: () => ({ read: async () => chunks.shift() }) },
+  }));
+  const printer = { log: jest.fn() };
+  await streamEvents({
+    env: { IPFIX_URL: "https://api.example" },
+    fetchImpl,
+    json: true,
+    printer,
+    opts: {},
+    config: { activeUrl: ({ env }) => ({ url: env.IPFIX_URL }) },
+  });
+  expect(printer.log).toHaveBeenCalledWith('{"totals":{"flows":2,"bytes":7}}');
+});
+
+test("reports missing configuration, failed responses, and unavailable streams", async () => {
+  const config = { activeUrl: ({ env }) => ({ url: env.IPFIX_URL }) };
+  const args = { env: {}, fetchImpl: jest.fn(), printer: { log: jest.fn() }, opts: {}, config };
+  await expect(streamEvents(args)).rejects.toThrow("No API URL configured");
+  args.env.IPFIX_URL = "https://api.example";
+  args.fetchImpl.mockResolvedValue({ ok: false, status: 502 });
+  await expect(streamEvents(args)).rejects.toThrow("HTTP 502");
+  args.fetchImpl.mockResolvedValue({ ok: true });
+  await expect(streamEvents(args)).rejects.toThrow("Streaming events are unavailable");
+});
+
+test("prints human-readable event totals", async () => {
+  const encoder = new TextEncoder();
+  const values = [
+    { done: false, value: encoder.encode('data: {"totals":{}}\n\n') },
+    { done: true },
+  ];
+  const printer = { log: jest.fn() };
+  await streamEvents({
+    env: { IPFIX_URL: "https://api.example" },
+    fetchImpl: async () => ({
+      ok: true,
+      body: { getReader: () => ({ read: async () => values.shift() }) },
+    }),
+    json: false,
+    printer,
+    opts: { hours: 2 },
+    config: { activeUrl: ({ env }) => ({ url: env.IPFIX_URL }) },
+  });
+  expect(printer.log).toHaveBeenCalledWith("0 flows, 0 bytes");
+});

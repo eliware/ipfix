@@ -1,3 +1,4 @@
 import packageJson from "../package.json" with { type: "json" };
 
-export const VERSION = packageJson.version;
+const VERSION = packageJson.version;
+export default VERSION;

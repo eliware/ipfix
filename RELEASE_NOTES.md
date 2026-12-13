@@ -1,21 +1,22 @@
-# Unreleased
+# Release Notes
 
-## 0.1.2 - 2026-08-13
+## 19.0.0 — 2026-12-12
 
-Maintenance release following the repository reset and publication cleanup.
+### Added
 
-- Replaced environment-specific examples with sanitized test fixtures.
-- Added cross-platform CI validation for Linux and Windows.
-- Restricted npm publishing to `v*` version tags.
+- Restructure the CLI on the current shared baseline and integrate the read-only `ipfixd` client.
+- Add shared logging, redaction, process error handling, and signal cleanup.
 
-## 0.1.1 - 2026-08-13
+### Changed
 
-First public release of the read-only `@eliware/ipfix` command-line client.
+- Update package metadata, validation scripts, specifications, and documentation for `@eliware/ipfix`.
+- Preserve the existing commands, filters, JSON output, exports, events, and shell completions.
+- Add shared CI, npm publishing, and Knit deployment workflows for the rebuilt package.
 
-- Read-only access to the ipfixd health, readiness, performance, metrics, and
-  diagnostic APIs.
-- Human-readable and JSON output modes for scripting and AI-agent workflows.
-- Configuration through command-line options and environment variables.
-- Shell completions for Bash, Fish, PowerShell, and Zsh.
-- Safe initialization and representative CLI integration tests.
-- Jest test execution, Oxlint validation, npm packaging, and CI verification.
+## 0.1.2 — 2026-08-13
+
+### Changed
+
+- Replace environment-specific examples with sanitized test fixtures.
+- Add cross-platform CI validation for Linux and Windows.
+- Prevent npm publishing without a `v*` version tag.

@@ -1,0 +1,11 @@
+version: "19.0"
+description: Repository-specific guidance for the Eliware IPFIX CLI.
+directives:
+  - id: E-1081.0
+    dos:
+      - Provide a read-only Node.js CLI for the ipfixd API.
+      - Preserve documented commands, filters, output formats, exports, and event streams.
+      - Keep package metadata, tests, shell completions, and documentation aligned.
+    donts:
+      - Do not change the ipfixd repository from this CLI repository.
+      - Do not make API requests that modify daemon data.

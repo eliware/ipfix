@@ -1,11 +1,35 @@
-export function printHelp(printer = console, command) {
+export default function writeHelp(write, command) {
   if (command) {
-    printer.log(`Usage: ipfix ${command} [flags]\n\nUse --json for machine-readable output. Run ipfix --help for the full command list.`);
+    write(
+      `Usage: ipfix ${command} [arguments] [options]
+
+Arguments:
+  init <url>                    Check the API and save its URL
+  config [show|path|unset]      Show, print, or remove local configuration
+  flows get --id <id>           Read one flow
+  enrich --ip <address>         Read IP enrichment data
+  api <path>                   Send a read-only GET request
+
+Resource options:
+  --source <value> --destination <value> --exporter <value>
+  --vm <value> --sourceVm <value> --destinationVm <value>
+  --mac <value> --protocol <value> --port <value> --asn <value>
+  --hours <number> --limit <number> --format <csv|json> --includeTest
+
+Output options:
+  --json, -j                   Emit JSON
+  --jq, -q <query>             Select JSON fields
+  --template, -t <template>    Render a JSON template
+  --help, -h                   Show help
+  --version, -v                Show the version
+
+Run ipfix --help for the complete command list.`,
+    );
     return;
   }
-  printer.log(`Usage: ipfix <command> [flags]
+  write(`Usage: ipfix <command> [flags]
 
-Read-only command-line client for the ipfixd API.
+Read-only command-line client for querying and exporting network-flow data from the ipfixd API.
 
 Core commands:
   init <url>       Configure and verify an ipfixd API URL

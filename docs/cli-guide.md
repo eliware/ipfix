@@ -16,6 +16,10 @@ URL can be overridden for one command or session with `IPFIX_URL`.
 ## Commands
 
 ```text
+ipfix init <url>  Verify and save the API URL
+ipfix config      Show saved and active configuration
+ipfix config path Print the configuration path
+ipfix config unset Remove saved configuration
 ipfix health       Collector and database health
 ipfix ready        Readiness status
 ipfix summary      Flow totals and top talkers
@@ -32,6 +36,18 @@ ipfix benchmarks   Recorded API benchmark results
 ipfix events       Live SSE events
 ipfix api <path>   Read-only GET passthrough
 ```
+
+## Options
+
+All API commands accept `--json` or `-j`, `--jq <query>` or `-q <query>`, and `--template <template>` or `-t <template>`.
+
+Use `--help` or `-h` for help. Use `--version` or `-v` to print the package version.
+
+Use `--source`, `--destination`, `--exporter`, `--vm`, `--sourceVm`, `--destinationVm`, `--mac`, `--protocol`, `--port`, `--asn`, `--hours`, `--limit`, `--format`, and `--includeTest` to filter or format API data.
+
+Use `flows get --id <id>` to read one flow. Use `enrich --ip <address>` to look up an address.
+
+The `config` command defaults to `show`. The API URL comes from `IPFIX_URL` first, then `~/.ipfix/config.json`.
 
 All commands support `--json`, `--jq`, and `--template`. JSON responses include
 `_meta.status` and `_meta.durationMs` where a request was made. Errors use a
@@ -53,17 +69,15 @@ ipfix benchmarks --json
 ipfix events --json
 ```
 
-`events --json` emits one JSON object per line so agents can process the live
-stream incrementally.
+Each `events --json` item occupies a separate line as a JSON object. Agents can process the stream as it arrives.
 
 ## Troubleshooting
 
 - Missing configuration: run `ipfix init <url>` or set `IPFIX_URL`.
 - Readiness failure: check that the daemon is running and `/ready` responds.
 - HTTP errors: use `--json` to capture `error`, `status`, and `detail` fields.
-- Slow requests: inspect `_meta.durationMs`; the API caches expensive queries.
+- Slow requests: inspect `_meta.durationMs`. The API caches expensive queries.
 - Metrics output is Prometheus text, not JSON.
 - Performance diagnostics are available through `/api/performance` and include
   query timings, rollup row counts, and backup status.
-- `events` is a continuous stream and should be stopped with Ctrl-C or a
-  process timeout in automation.
+- Stop `events` with Ctrl-C or a process timeout in automation.
