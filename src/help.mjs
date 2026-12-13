@@ -1,62 +1,46 @@
-export default function writeHelp(write, command) {
+import getCommandHelp from "./help-details.mjs";
+
+function writeHelp(write, command) {
   if (command) {
-    write(
-      `Usage: ipfix ${command} [arguments] [options]
-
-Arguments:
-  init <url>                    Check the API and save its URL
-  config [show|path|unset]      Show, print, or remove local configuration
-  flows get --id <id>           Read one flow
-  enrich --ip <address>         Read IP enrichment data
-  api <path>                   Send a read-only GET request
-
-Resource options:
-  --source <value> --destination <value> --exporter <value>
-  --vm <value> --sourceVm <value> --destinationVm <value>
-  --mac <value> --protocol <value> --port <value> --asn <value>
-  --hours <number> --limit <number> --format <csv|json> --includeTest
-
-Output options:
-  --json, -j                   Emit JSON
-  --jq, -q <query>             Select JSON fields
-  --template, -t <template>    Render a JSON template
-  --help, -h                   Show help
-  --version, -v                Show the version
-
-Run ipfix --help for the complete command list.`,
-    );
+    write(getCommandHelp(command) || `Unknown command: ${command}\nRun ipfix --help for commands.`);
     return;
   }
-  write(`Usage: ipfix <command> [flags]
+  write(`Usage: ipfix <command> [options]
 
-Read-only command-line client for querying and exporting network-flow data from the ipfixd API.
+Read-only client for the ipfixd API. Run ipfix <command> --help for command options.
 
-Core commands:
-  init <url>       Configure and verify an ipfixd API URL
-  config           Inspect local CLI configuration
+Commands:
+  init <url>       Check readiness and save the API URL
+  config           Show or manage local configuration
   health           Show collector and database health
   ready            Check API readiness
   summary          Show flow totals and top talkers
   views            Show aggregated flow views
-  flows            List or inspect flows
+  flows            List flows or read one flow
   quality          Show data-quality metrics
   alerts           Show active alerts
   inventory        Show inventory status
-  enrich           Look up IP enrichment
+  enrich           Look up IP enrichment data
   export           Export flow data
-  metrics          Show Prometheus metrics
-  performance      Show query, rollup, and backup diagnostics
+  metrics          Print Prometheus metrics
+  performance      Show query and backup diagnostics
   benchmarks       Show recorded API benchmark results
   events           Stream live events
-  api <path>       Make a read-only GET request to an API path
+  api <path>       Send a read-only GET request
 
-Global flags:
-  --help, -h       Show help
-  --version, -v    Show version
-  --json, -j       Emit JSON output
-  --jq, -q <query> Select fields from JSON output
-  --template, -t <t>
-                   Render a JSON template
+Global options:
+  --help, -h                 Show help
+  --version, -v              Print the version
+  --json, -j                 Print JSON
+  --jq, -q <path>            Select a dot path, such as .totals.flows
+  --template, -t <template>  Render {{path}} values from the response
 
-Run ipfix <command> --help for command-specific help.`);
+Examples:
+  ipfix summary --json --jq .totals
+  ipfix flows --source 192.0.2.10 --hours 1 --limit 20
+  ipfix flows get 12345 --json
+  ipfix export --format csv --hours 1 > flows.csv
+  ipfix events --json`);
 }
+
+export default writeHelp;

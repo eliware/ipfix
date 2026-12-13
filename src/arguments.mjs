@@ -1,10 +1,77 @@
 import argumentParser from "./args.mjs";
 
+const { commands, filterOptions, parseArgs } = argumentParser;
+const globalOptions = ["help", "version", "json", "jq", "template"];
+
+function invalid(message) {
+  return { type: "invalid", message };
+}
+
+function allowedOptions(command) {
+  if (command === "init" || command === "config" || command === "api") return globalOptions;
+  if (command === "flows") return [...globalOptions, ...filterOptions, "id"];
+  if (command === "enrich") return [...globalOptions, ...filterOptions, "ip"];
+  if (command === "events") return [...globalOptions, "hours"];
+  return [...globalOptions, ...filterOptions];
+}
+
+function validateCommand(args, opts) {
+  const [command, action, value] = args;
+  if (opts.format && !["csv", "json"].includes(opts.format)) {
+    return `Invalid --format value: ${opts.format}. Choose csv or json.`;
+  }
+  if (command === "init" && args.length !== 2) return "Usage: ipfix init <url>";
+  if (command === "config") {
+    if (args.length > 2) return "Usage: ipfix config [show|path|unset]";
+    if (action && !["show", "path", "unset"].includes(action)) {
+      return `Unknown config action: ${action}. Choose show, path, or unset.`;
+    }
+  }
+  if (command === "api" && args.length !== 2) return "Usage: ipfix api <path>";
+  if (command === "flows") {
+    if (args.length > 3 || (action && action !== "get")) return "Usage: ipfix flows [get <id>]";
+    if (action === "get" && !(opts.id || value)) return "Usage: ipfix flows get <id>";
+    if (action !== "get" && opts.id) return "Use --id with flows get.";
+    if (action === "get" && opts.id && value) return "Provide the flow ID once.";
+  }
+  if (command === "enrich" && !opts.ip) return "Usage: ipfix enrich --ip <address>";
+  if (
+    [
+      "health",
+      "ready",
+      "summary",
+      "views",
+      "quality",
+      "alerts",
+      "inventory",
+      "export",
+      "metrics",
+      "performance",
+      "benchmarks",
+      "events",
+    ].includes(command) &&
+    args.length > 1
+  ) {
+    return `Usage: ipfix ${command} [options]`;
+  }
+  return null;
+}
+
 export default function parseArguments(argv) {
-  const { args, opts } = argumentParser.parseArgs(argv);
+  const { args, opts, error } = parseArgs(argv);
+  if (error) return invalid(error);
   if (!argv.length) return { type: "usage" };
-  if ((opts.help || opts.h) && !args.length) return { type: "help" };
-  if ((opts.version || opts.v) && argv.length === 1) return { type: "version" };
-  if (!args.length) return { type: "unknown", argument: argv[0] };
+  if (opts.help || opts.version) {
+    if (opts.version) return { type: "version" };
+    return { type: "help", command: args[0] };
+  }
+  if (!args.length) return invalid("Choose a command. Run ipfix --help for commands.");
+  const command = args[0];
+  if (!commands.includes(command)) return { type: "command", args, opts };
+  const allowed = new Set(allowedOptions(command));
+  const unsupported = Object.keys(opts).find((option) => !allowed.has(option));
+  if (unsupported) return invalid(`Option --${unsupported} does not apply to ${command}.`);
+  const message = validateCommand(args, opts);
+  if (message) return invalid(message);
   return { type: "command", args, opts };
 }

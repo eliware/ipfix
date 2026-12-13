@@ -12,6 +12,8 @@
 - Update package metadata, validation scripts, specifications, and documentation for `@eliware/ipfix`.
 - Preserve the existing commands, filters, JSON output, exports, events, and shell completions.
 - Add shared CI, npm publishing, and Knit deployment workflows for the rebuilt package.
+- Refine command help, option checks, JSON errors, and shell completions.
+- Document CLI findings, command defaults, options, and exit codes.
 
 ## 0.1.2 — 2026-08-13
 

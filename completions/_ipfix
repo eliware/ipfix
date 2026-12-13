@@ -1,2 +1,32 @@
 #compdef ipfix
-_arguments '1:command:(init config health ready summary views flows quality alerts inventory enrich export metrics performance benchmarks events api)' '*:flag:(--help --version --json --jq --template)'
+
+_ipfix() {
+  local state
+  _arguments -C \
+  '1:command:->command' \
+  '*::argument:->argument' \
+  '--help[Show help]' '-h[Show help]' \
+  '--version[Print the version]' '-v[Print the version]' \
+  '--json[Print JSON]' '-j[Print JSON]' \
+  '--jq=[Select a response path]:path:' '-q=[Select a response path]:path:' \
+  '--template=[Render a response template]:template:' '-t=[Render a response template]:template:' \
+  '--source=[Filter by source]:value:' '--destination=[Filter by destination]:value:' \
+  '--exporter=[Filter by exporter]:value:' '--vm=[Filter by VM]:value:' \
+  '--sourceVm=[Filter by source VM]:value:' '--destinationVm=[Filter by destination VM]:value:' \
+  '--mac=[Filter by MAC address]:value:' '--protocol=[Filter by protocol]:value:' \
+  '--port=[Filter by port]:value:' '--asn=[Filter by ASN]:value:' \
+  '--hours=[Set the time window]:value:' '--limit=[Limit result count]:value:' \
+  '--format=[Select export format]:format:(csv json)' '--includeTest[Include test data]' \
+  '--id=[Select a flow ID]:value:' '--ip=[Select an IP address]:value:'
+  case $state in
+    command) compadd init config health ready summary views flows quality alerts inventory enrich export metrics performance benchmarks events api ;;
+    argument)
+      case $words[2] in
+        config) compadd show path unset ;;
+        flows) [[ $words[3] == get ]] || compadd get ;;
+      esac
+      ;;
+  esac
+}
+
+_ipfix "$@"

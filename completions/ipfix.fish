@@ -1,6 +1,24 @@
-complete -c ipfix -f -n '__fish_use_subcommand' -a 'init config health ready summary views flows quality alerts inventory enrich export metrics performance benchmarks events api'
-complete -c ipfix -l help -s h
-complete -c ipfix -l version -s v
-complete -c ipfix -l json
-complete -c ipfix -l jq
-complete -c ipfix -l template
+complete -c ipfix -f -n '__fish_use_subcommand' -a 'init config health ready summary views flows quality alerts inventory enrich export metrics performance benchmarks events api' -d 'Command'
+complete -c ipfix -f -n '__fish_seen_subcommand_from config' -a 'show path unset' -d 'Configuration action'
+complete -c ipfix -f -n '__fish_seen_subcommand_from flows' -a 'get' -d 'Flow action'
+complete -c ipfix -l help -s h -d 'Show help'
+complete -c ipfix -l version -s v -d 'Print the version'
+complete -c ipfix -l json -s j -d 'Print JSON'
+complete -c ipfix -l jq -s q -r -d 'Select a response path'
+complete -c ipfix -l template -s t -r -d 'Render a response template'
+complete -c ipfix -l source -r -d 'Filter by source'
+complete -c ipfix -l destination -r -d 'Filter by destination'
+complete -c ipfix -l exporter -r -d 'Filter by exporter'
+complete -c ipfix -l vm -r -d 'Filter by VM'
+complete -c ipfix -l sourceVm -r -d 'Filter by source VM'
+complete -c ipfix -l destinationVm -r -d 'Filter by destination VM'
+complete -c ipfix -l mac -r -d 'Filter by MAC address'
+complete -c ipfix -l protocol -r -d 'Filter by protocol'
+complete -c ipfix -l port -r -d 'Filter by port'
+complete -c ipfix -l asn -r -d 'Filter by ASN'
+complete -c ipfix -l hours -r -d 'Set the time window'
+complete -c ipfix -l limit -r -d 'Limit result count'
+complete -c ipfix -l format -r -a 'csv json' -d 'Select export format'
+complete -c ipfix -l includeTest -d 'Include test data'
+complete -c ipfix -l id -r -d 'Select a flow ID'
+complete -c ipfix -l ip -r -d 'Select an IP address'

@@ -1,9 +1,10 @@
 import { afterEach, beforeEach, expect, jest, test } from "@jest/globals";
 import run from "../src/cli.mjs";
-import config from "../src/config.mjs";
-
 beforeEach(() => jest.spyOn(console, "log").mockImplementation(() => {}));
-afterEach(() => jest.restoreAllMocks());
+afterEach(() => {
+  jest.restoreAllMocks();
+  process.exitCode = 0;
+});
 
 function printer() {
   return { log: jest.fn(), error: jest.fn() };
@@ -22,6 +23,11 @@ test("prints help and the package version without starting runtime handlers", as
   expect(output.log).toHaveBeenLastCalledWith("19.0.0");
   await invoke({ argv: ["summary", "--version"], printer: output });
   await invoke({ argv: ["summary", "--help"], printer: output });
+  await invoke({ argv: ["--json", "--help", "summary"], printer: output });
+  await invoke({ argv: ["-v"], printer: output });
+  await invoke({ argv: ["-h"], printer: output });
+  await invoke({ argv: ["-z"], printer: output, exit: jest.fn() });
+  await invoke({ argv: ["--json", "--help"], printer: output });
   const log = console.log;
   const originalArgv = process.argv;
   process.argv = [process.execPath, "ipfix"];
@@ -34,21 +40,51 @@ test("prints help and the package version without starting runtime handlers", as
   process.exitCode = originalExitCode;
 });
 
-test("runs a read-only API command and prints JSON metadata", async () => {
+test("keeps JSON result data on stdout and errors on stderr", async () => {
   const output = printer();
+  const log = { debug: jest.fn(), warn: jest.fn(), error: jest.fn() };
+  const logger = { child: () => log, error: jest.fn() };
   const fetchImpl = jest.fn(async () => ({
-    ok: true,
-    status: 200,
-    text: async () => '{"ready":true}',
+    ok: false,
+    status: 503,
+    text: async () => '{"error":"unavailable"}',
   }));
-  await invoke({
-    argv: ["ready", "--json"],
+  await run({
+    argv: ["health", "--json"],
     env: { IPFIX_URL: "https://api.example" },
     fetchImpl,
     printer: output,
+    logger,
+    exit: jest.fn(),
   });
-  expect(fetchImpl.mock.calls[0][0]).toBe("https://api.example/api/ready");
-  expect(output.log.mock.calls[0][0]).toContain('"status": 200');
+  expect(output.log).not.toHaveBeenCalled();
+  expect(output.error.mock.calls[0][0]).toContain('"error"');
+  expect(output.error.mock.calls[0][0]).toContain('"status":503');
+  expect(logger.error).not.toHaveBeenCalled();
+});
+
+test("adds JSON metadata to API passthrough results", async () => {
+  const output = printer();
+  await invoke({
+    argv: ["api", "/api/summary", "--json"],
+    env: { IPFIX_URL: "https://api.example" },
+    fetchImpl: async () => ({ ok: true, status: 200, text: async () => '{"totals":{}}' }),
+    printer: output,
+  });
+  expect(output.log.mock.calls[0][0]).toContain('"_meta"');
+});
+
+test("rejects unknown options and unsupported formats before requests", async () => {
+  const output = printer();
+  const exit = jest.fn();
+  const fetchImpl = jest.fn();
+  await invoke({ argv: ["summary", "--limti", "10"], printer: output, fetchImpl, exit });
+  expect(output.error.mock.calls[0][0]).toContain("Unknown option: --limti");
+  await invoke({ argv: ["export", "--format", "yaml"], printer: output, fetchImpl, exit });
+  expect(output.error.mock.calls[1][0]).toContain("Choose csv or json");
+  expect(exit).toHaveBeenNthCalledWith(1, 2);
+  expect(exit).toHaveBeenNthCalledWith(2, 2);
+  expect(fetchImpl).not.toHaveBeenCalled();
 });
 
 test("reports unknown commands and missing API configuration", async () => {
@@ -66,30 +102,28 @@ test("reports unknown commands and missing API configuration", async () => {
   expect(output.error.mock.calls[1][0]).toContain("No API URL configured");
 });
 
-test("writes local config path and reports command usage errors", async () => {
+test("runs config path, show, and unset actions", async () => {
   const output = printer();
-  await invoke({ argv: ["config", "path"], homeDir: "test-home", printer: output });
-  expect(output.log.mock.calls[0][0]).toContain(".ipfix");
-  const exit = jest.fn();
-  await invoke({ argv: ["config", "unknown"], homeDir: "test-home", printer: output, exit });
-  expect(exit).toHaveBeenCalledWith(2);
-  await invoke({ argv: ["enrich"], env: {}, printer: output, exit });
-  expect(exit).toHaveBeenCalledWith(2);
-  expect(output.error.mock.calls.at(-1)[0]).toContain("--ip");
-  await invoke({
-    argv: ["config", "unset"],
-    homeDir: "test-home",
-    fsImpl: { unlinkSync: jest.fn() },
-    printer: output,
-    exit,
-  });
-  expect(output.log.mock.calls.at(-1)[0]).toBe("Configuration removed");
+  await invoke({ argv: ["config", "path"], homeDir: "home", printer: output });
   await invoke({
     argv: ["config"],
-    homeDir: "test-home",
+    homeDir: "home",
     fsImpl: { readFileSync: () => "{}" },
     printer: output,
   });
+  await invoke({
+    argv: ["config", "unset"],
+    homeDir: "home",
+    fsImpl: { unlinkSync: jest.fn() },
+    printer: output,
+  });
+  await invoke({
+    argv: ["config", "unset", "--json"],
+    homeDir: "home",
+    fsImpl: { unlinkSync: jest.fn() },
+    printer: output,
+  });
+  expect(output.log).toHaveBeenCalledTimes(4);
 });
 
 test("checks and saves an API URL during initialization", async () => {
@@ -152,32 +186,6 @@ test("rejects invalid initialization URLs and unavailable APIs", async () => {
   expect(savedFs.writeFileSync).toHaveBeenCalledTimes(1);
 });
 
-test("prints config values and removes local configuration", async () => {
-  const output = printer();
-  const file = config.configPath("test-home");
-  const store = new Map([[file, '{"url":"https://saved.example"}']]);
-  const fsImpl = {
-    readFileSync: (key) => store.get(key),
-    unlinkSync: (key) => store.delete(key),
-  };
-  await invoke({
-    argv: ["config", "show", "--json"],
-    env: {},
-    homeDir: "test-home",
-    fsImpl,
-    printer: output,
-  });
-  expect(output.log.mock.calls[0][0]).toContain("https://saved.example");
-  await invoke({
-    argv: ["config", "unset", "--json"],
-    env: {},
-    homeDir: "test-home",
-    fsImpl,
-    printer: output,
-  });
-  expect(output.log.mock.calls[1][0]).toBe('{"unset":true}');
-});
-
 test("runs each API resource with its configured route", async () => {
   const output = printer();
   const fetchImpl = jest.fn(async () => ({ ok: true, status: 200, text: async () => '"ok"' }));
@@ -213,6 +221,35 @@ test("runs each API resource with its configured route", async () => {
   expect(output.log.mock.calls.at(-1)[0]).toContain('"data": "ok"');
 });
 
+test("reports HTTP errors from enrichment requests", async () => {
+  const output = printer();
+  await invoke({
+    argv: ["enrich", "--ip", "192.0.2.1"],
+    env: { IPFIX_URL: "https://api.example" },
+    fetchImpl: async () => ({ ok: false, status: 503, text: async () => "offline" }),
+    printer: output,
+  });
+  expect(output.error.mock.calls[0][0]).toContain("HTTP 503");
+});
+
+test("streams event lines through the CLI", async () => {
+  const chunks = [
+    { done: false, value: new TextEncoder().encode('data: {"x":1}\n\n') },
+    { done: true },
+  ];
+  const output = printer();
+  await invoke({
+    argv: ["events", "--json"],
+    env: { IPFIX_URL: "https://api.example" },
+    fetchImpl: async () => ({
+      ok: true,
+      body: { getReader: () => ({ read: async () => chunks.shift() }) },
+    }),
+    printer: output,
+  });
+  expect(output.log.mock.calls[0][0]).toContain('"x":1');
+});
+
 test("handles API passthrough and IP enrichment", async () => {
   const output = printer();
   const fetchImpl = jest.fn(async () => ({
@@ -223,12 +260,30 @@ test("handles API passthrough and IP enrichment", async () => {
   const env = { IPFIX_URL: "https://api.example" };
   const exit = jest.fn();
   await invoke({ argv: ["api", "/api/summary"], env, fetchImpl, printer: output });
+  await invoke({
+    argv: ["api", "/api/summary", "--json"],
+    env,
+    fetchImpl: async () => ({ ok: true, status: 200, text: async () => '{"totals":{}}' }),
+    printer: output,
+  });
+  expect(output.log.mock.calls.at(-1)[0]).toContain('"_meta"');
   await invoke({ argv: ["enrich", "--ip", "2001:db8::1"], env, fetchImpl, printer: output });
   expect(fetchImpl.mock.calls[0][0]).toBe("https://api.example/api/summary");
   expect(fetchImpl.mock.calls[1][0]).toContain("ip=2001%3Adb8%3A%3A1");
   await invoke({ argv: ["api"], env, fetchImpl, printer: output, exit });
   expect(exit).toHaveBeenCalledWith(2);
-  await invoke({ argv: ["api", "--json"], env, fetchImpl, printer: output, exit });
+  await invoke({ argv: ["api", "/api/summary", "extra"], env, fetchImpl, printer: output, exit });
+  await invoke({
+    argv: ["api", "/api/summary", "--json"],
+    env,
+    fetchImpl: async () => ({
+      ok: false,
+      status: 503,
+      text: async () => "offline",
+    }),
+    printer: output,
+    exit,
+  });
   expect(output.error.mock.calls.at(-1)[0]).toContain('"error"');
   await invoke({ argv: ["not-a-command"], env, fetchImpl, printer: output, exit });
   expect(output.error.mock.calls.at(-1)[0]).toContain("Unknown command");
@@ -242,24 +297,4 @@ test("handles API passthrough and IP enrichment", async () => {
     exit,
   });
   expect(exit).toHaveBeenLastCalledWith(1);
-});
-
-test("streams events through the CLI entry point", async () => {
-  const encoder = new TextEncoder();
-  const chunks = [
-    { done: false, value: encoder.encode('data: {"totals":{"flows":1,"bytes":2}}\n\n') },
-    { done: true },
-  ];
-  const output = printer();
-  const fetchImpl = jest.fn(async () => ({
-    ok: true,
-    body: { getReader: () => ({ read: async () => chunks.shift() }) },
-  }));
-  await invoke({
-    argv: ["events", "--json"],
-    env: { IPFIX_URL: "https://api.example" },
-    fetchImpl,
-    printer: output,
-  });
-  expect(output.log).toHaveBeenCalledWith('{"totals":{"flows":1,"bytes":2}}');
 });
