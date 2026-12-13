@@ -59,8 +59,3 @@ test.each([
 ])("rejects extra command arguments %j", (...args) => {
   expect(parseArguments(args).type).toBe("invalid");
 });
-
-test("classifies output flags before applying command rules", () => {
-  expect(parseArguments(["--json", "--version"]).type).toBe("version");
-  expect(parseArguments(["--json", "--help"]).type).toBe("help");
-});

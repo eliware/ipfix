@@ -1,68 +1,7 @@
-import fs from "node:fs";
+import catalog from "./cli/catalog.mjs";
 
 const aliases = { h: "help", v: "version", j: "json", q: "jq", t: "template" };
-const booleanOptions = new Set(["help", "version", "json", "includeTest"]);
-const valueOptions = new Set([
-  "jq",
-  "template",
-  "source",
-  "destination",
-  "exporter",
-  "vm",
-  "sourceVm",
-  "destinationVm",
-  "mac",
-  "protocol",
-  "port",
-  "asn",
-  "hours",
-  "limit",
-  "format",
-  "id",
-  "ip",
-]);
-const commands = [
-  "init",
-  "config",
-  "health",
-  "ready",
-  "summary",
-  "views",
-  "flows",
-  "quality",
-  "alerts",
-  "inventory",
-  "enrich",
-  "export",
-  "metrics",
-  "performance",
-  "benchmarks",
-  "events",
-  "api",
-];
-const completionFiles = ["ipfix.bash", "ipfix.fish", "ipfix.ps1", "_ipfix"];
-const completions = Object.fromEntries(
-  completionFiles.map((file) => [
-    file,
-    fs.readFileSync(new URL(`../completions/${file}`, import.meta.url), "utf8"),
-  ]),
-);
-const filterOptions = [
-  "source",
-  "destination",
-  "exporter",
-  "vm",
-  "sourceVm",
-  "destinationVm",
-  "mac",
-  "protocol",
-  "port",
-  "asn",
-  "hours",
-  "limit",
-  "format",
-  "includeTest",
-];
+const { booleanOptions, valueOptions } = catalog;
 
 function parseArgs(argv) {
   const args = [];
@@ -106,4 +45,4 @@ function parseArgs(argv) {
   return { args, opts };
 }
 
-export default { booleanOptions, commands, completions, filterOptions, parseArgs, valueOptions };
+export default { parseArgs };

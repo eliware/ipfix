@@ -4,7 +4,7 @@ import { createLogger, redactText } from "@eliware/common";
 import VERSION from "../package.json" with { type: "json" };
 import writeHelp from "./help.mjs";
 import parseArguments from "./arguments.mjs";
-import argumentParser from "./args.mjs";
+import catalog from "./cli/catalog.mjs";
 import config from "./config.mjs";
 import request from "./request.mjs";
 import outputPrinter from "./output.mjs";
@@ -14,7 +14,7 @@ import api from "./api.mjs";
 import streamEvents from "./events.mjs";
 
 const { activeUrl, configPath, normalizeUrl, readConfig, unsetConfig, writeConfig } = config;
-const { commands } = argumentParser;
+const { commands } = catalog;
 const { joinUrl, requestJson } = request;
 const { printValue } = outputPrinter;
 

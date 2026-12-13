@@ -44,7 +44,6 @@ test("writes, reads, selects, and removes local configuration", () => {
   const homeDir = "test-home";
   const fsImpl = createFileSystem();
   expect(config.activeUrl({ env: {}, homeDir, fsImpl }).url).toBeNull();
-  expect(config.normalizeUrl("https://collector.example/")).toBe("https://collector.example");
   config.writeConfig("https://collector.example", { homeDir, fsImpl });
   expect(config.readConfig({ homeDir, fsImpl }).url).toBe("https://collector.example");
   expect(

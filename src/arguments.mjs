@@ -1,6 +1,8 @@
+import catalog from "./cli/catalog.mjs";
 import argumentParser from "./args.mjs";
 
-const { commands, filterOptions, parseArgs } = argumentParser;
+const { commands, filterOptions } = catalog;
+const { parseArgs } = argumentParser;
 const globalOptions = ["help", "version", "json", "jq", "template"];
 
 function invalid(message) {
