@@ -1,21 +1,26 @@
 # Release Notes
 
-## 19.0.0 — 2026-12-12
+## 19.0.0 — 2026-12-13
 
 ### Added
 
-- Restructure the CLI on the current shared baseline and integrate the read-only `ipfixd` client.
-- Add shared logging, redaction, process error handling, and signal cleanup.
+- Add command-specific help and shell completions for commands, filters, config actions, flow lookup, and output options.
+- Include the command name in structured JSON errors.
+
+### Breaking changes
+
+- Require Node.js 26 or later. Upgrade Node.js before installing this release.
+- Reject unknown options and unexpected arguments. Remove them from scripts before upgrading.
 
 ### Changed
 
-- Update package metadata, validation scripts, specifications, and documentation for `@eliware/ipfix`.
-- Preserve the existing commands, filters, JSON output, exports, events, and shell completions.
-- Add shared CI, npm publishing, and Knit deployment workflows for the rebuilt package.
-- Refine command help, option checks, JSON errors, and shell completions.
-- Document CLI findings, command defaults, options, and exit codes.
-- Apply the 15-second request timeout to initialization and hide URL credentials in CLI output.
-- Apply the 15-second request timeout while event streams connect.
+- Reject options that do not apply to a command, missing values, and unsupported formats.
+- Send errors to stderr and keep command results on stdout.
+
+### Fixed
+
+- Apply the 15-second timeout to readiness checks and event stream connections.
+- Replace URL usernames and passwords with `REDACTED` in formatted CLI output.
 
 ## 0.1.2 — 2026-08-13
 

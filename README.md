@@ -29,7 +29,7 @@ Package keywords are `api-client`, `cli`, `csv`, `flow-data`, `ipfix`, `json`, a
 
 ## Requirements
 
-Use Node.js 26 or later and npm 12 or later for repository validation.
+Use Node.js 26 or later. Run `npm test` to validate the repository.
 
 ## Setup
 

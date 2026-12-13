@@ -6,16 +6,21 @@ API requests use `GET` and do not modify daemon data.
 ## Setup
 
 Set `IPFIX_URL` to the API base URL, or save a URL with `ipfix init <url>`.
-The CLI checks `IPFIX_URL` first, then `~/.ipfix/config.json`.
+`IPFIX_URL` has no default.
+The CLI checks it first, then `~/.ipfix/config.json`.
+Commands that query the API require a URL from one of these sources.
+
 The `init` command checks `/ready` before it writes the config file.
-It creates the config directory with mode `0700`.
-It creates the file with mode `0600`.
+On POSIX systems, `init` creates the config directory with mode `0700`.
+It creates the config file with mode `0600`.
+Node.js does not apply these mode values on Windows.
 
 The `config` command defaults to `show`.
 Run `config path` to print the config path.
 Run `config unset` to remove the saved file.
-
-The config file uses mode `0600`.
+The `show` action displays the saved URL and the active URL.
+It replaces URL usernames and passwords with `REDACTED` in formatted output.
+The CLI keeps the stored URL unchanged and uses it unless `IPFIX_URL` overrides it.
 
 ## Commands
 
@@ -74,7 +79,9 @@ Specify a value after any option that needs one.
 The CLI rejects unknown options and missing values.
 The CLI rejects unsupported formats and unexpected arguments.
 
-Each HTTP request waits no longer than 15 seconds.
+Each ordinary HTTP request waits no longer than 15 seconds for a response.
+The `events` command waits no longer than 15 seconds for response headers.
+After it receives headers, it reads the event stream until the server closes it or you stop the process.
 The API chooses defaults for omitted filters.
 
 ## Output
