@@ -21,6 +21,7 @@
 
 - Apply the 15-second timeout to readiness checks and event stream connections.
 - Replace URL usernames and passwords with `REDACTED` in formatted CLI output.
+- Request `/ready` for readiness checks and accept the daemon's `status: ready` response during initialization.
 
 ## 0.1.2 — 2026-08-13
 

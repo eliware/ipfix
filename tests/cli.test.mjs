@@ -138,7 +138,7 @@ test("checks and saves an API URL during initialization", async () => {
   const fetchImpl = jest.fn(async () => ({
     ok: true,
     status: 200,
-    text: async () => '{"ready":true}',
+    text: async () => '{"status":"ready"}',
   }));
   await invoke({
     argv: ["init", "https://api.example/"],
@@ -211,7 +211,7 @@ test("runs each API resource with its configured route", async () => {
       printer: output,
     });
   expect(fetchImpl).toHaveBeenCalledTimes(resources.length);
-  expect(fetchImpl.mock.calls.map(([url]) => url)).toContain("https://api.example/metrics");
+  expect(fetchImpl.mock.calls.map(([url]) => url)).toContain("https://api.example/ready");
   await invoke({
     argv: ["health", "--json"],
     env: { IPFIX_URL: "https://api.example" },

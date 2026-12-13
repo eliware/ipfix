@@ -62,7 +62,8 @@ export default async function run({
     if (resource === "init") {
       const url = normalizeUrl(args[1]);
       const result = await requestJson(joinUrl(url, "/ready"), { fetchImpl });
-      if (!result.body?.ready && result.body?.status !== "ok") throw new Error("API is not ready");
+      if (!result.body?.ready && result.body?.status !== "ok" && result.body?.status !== "ready")
+        throw new Error("API is not ready");
       const file = writeConfig(url, { homeDir, fsImpl });
       return printResult({ url, config: file, ready: true }, result, output, printer);
     }

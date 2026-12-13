@@ -9,6 +9,7 @@ test("builds resource paths with filters and special routes", () => {
     "/api/export?hours=2&format=csv",
   );
   expect(api.pathFor("metrics", [], {})).toBe("/metrics");
+  expect(api.pathFor("ready", ["ready"], {})).toBe("/ready");
   expect(api.pathFor("summary", [], { includeTest: true })).toBe("/api/summary?includeTest=1");
   expect(api.pathFor("flows", ["flows"], { source: "1.2.3.4", destination: "2.3.4.5" })).toContain(
     "source=1.2.3.4",

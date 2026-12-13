@@ -26,6 +26,7 @@ function pathFor(resource, args, opts) {
   if (resource === "flows" && args[1] === "get") {
     return `/api/flow/${encodeURIComponent(opts.id || args[2] || "")}`;
   }
+  if (resource === "ready") return "/ready";
   const base =
     resource === "export"
       ? "/api/export"

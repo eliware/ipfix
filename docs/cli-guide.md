@@ -29,7 +29,7 @@ The CLI keeps the stored URL unchanged and uses it unless `IPFIX_URL` overrides 
 | `ipfix init <url>`                 | Check readiness and save the API URL.       | Requires an absolute HTTP or HTTPS URL. Replaces the saved URL after `/ready` succeeds. |
 | `ipfix config [show\|path\|unset]` | Show or remove local config.                | Defaults to `show`.                                                                     |
 | `ipfix health`                     | Show collector and database health.         | Accepts resource filters.                                                               |
-| `ipfix ready`                      | Check API readiness.                        | Accepts resource filters.                                                               |
+| `ipfix ready`                      | Check API readiness at `/ready`.            | Accepts resource filters.                                                               |
 | `ipfix summary`                    | Show flow totals and top talkers.           | Accepts resource filters.                                                               |
 | `ipfix views`                      | Show aggregated flow views.                 | Accepts resource filters.                                                               |
 | `ipfix flows`                      | List flows.                                 | Accepts resource filters.                                                               |
