@@ -5,6 +5,8 @@
 ### Added
 
 - Add command-specific help and shell completions for commands, filters, config actions, flow lookup, and output options.
+- Add configuration commands, flow lookup, IP enrichment, event streaming, and read-only API access.
+- Support JSON output, dot-path selection, templates, and resource filters.
 - Include the command name in structured JSON errors.
 
 ### Breaking changes

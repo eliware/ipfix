@@ -11,6 +11,7 @@ The CLI checks it first, then `~/.ipfix/config.json`.
 Commands that query the API require a URL from one of these sources.
 
 The `init` command checks `/ready` before it writes the config file.
+It accepts a response with `ready: true`, `status: "ok"`, or `status: "ready"`.
 On POSIX systems, `init` creates the config directory with mode `0700`.
 It creates the config file with mode `0600`.
 Node.js does not apply these mode values on Windows.
@@ -103,10 +104,7 @@ Errors go to stderr.
 
 JSON errors include `error` and `command` fields.
 HTTP errors also include `status`.
-
-The CLI keeps diagnostics off stdout.
-
-The CLI writes JSON errors to stderr.
+The CLI writes errors to stderr and keeps results on stdout.
 
 ## Examples
 
@@ -140,7 +138,6 @@ The format option suggests `csv` and `json`.
 | `2`       | The command, argument, or option is invalid.   | Unknown command, missing option value, or unsupported format. |
 
 Run `ipfix init <url>` or set `IPFIX_URL` when the CLI reports a missing API URL.
-Check that the daemon responds to `/ready` when setup fails.
+Check that `/ready` returns an accepted readiness response when setup fails.
 Use `--json` to read structured error output.
-Metrics output uses Prometheus text from the API.
 Stop an event stream with Ctrl-C or a process timeout.
