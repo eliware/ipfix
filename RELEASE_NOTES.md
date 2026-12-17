@@ -1,5 +1,11 @@
 # Release Notes
 
+## 19.2.0 — 2026-12-16
+
+### Changed
+
+- Update the shared test dependency and its scoped dependency overrides.
+
 ## 19.0.0 — 2026-12-13
 
 ### Added
