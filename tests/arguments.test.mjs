@@ -29,6 +29,7 @@ test.each([
   [["flows", "get", "1", "2"], "Usage: ipfix flows [get <id>]"],
   [["flows", "--id", "1"], "Use --id with flows get."],
   [["enrich"], "Usage: ipfix enrich --ip <address>"],
+  [["enrich", "extra", "--ip", "1.2.3.4"], "Usage: ipfix enrich --ip <address>"],
   [["health", "extra"], "Usage: ipfix health [options]"],
   [["flows", "--ip", "1.2.3.4"], "Option --ip does not apply to flows."],
   [["export", "--format", "yaml"], "Invalid --format value: yaml. Choose csv or json."],

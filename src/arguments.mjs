@@ -37,6 +37,7 @@ function validateCommand(args, opts) {
     if (action === "get" && opts.id && value) return "Provide the flow ID once.";
   }
   if (command === "enrich" && !opts.ip) return "Usage: ipfix enrich --ip <address>";
+  if (command === "enrich" && args.length > 1) return "Usage: ipfix enrich --ip <address>";
   if (
     [
       "health",

@@ -6,6 +6,10 @@
 
 - Update the shared runtime dependency to version 20.1.0.
 
+### Fixed
+
+- Reject unexpected positional arguments for `ipfix enrich`.
+
 ## 19.2.0 — 2026-12-16
 
 ### Changed
