@@ -1,6 +1,6 @@
 {
   "name": "@eliware/ipfix",
-  "version": "19.2.0",
+  "version": "20.1.0",
   "type": "module",
   "description": "Read-only command-line client for querying and exporting network-flow data from the `ipfixd` API.",
   "keywords": [
@@ -45,10 +45,10 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^19.2.0"
+    "@eliware/common": "^20.1.0"
   },
   "devDependencies": {
-    "@eliware/test": "^19.2.0"
+    "@eliware/test": "^20.1.0"
   },
   "jest": {
     "testEnvironment": "node",
