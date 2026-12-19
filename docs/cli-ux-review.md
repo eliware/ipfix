@@ -25,3 +25,8 @@ This inspection checked command discovery, options, output, errors, configuratio
 
 Run `npm test` to check help, arguments, outputs, errors, and shell files.
 Install the package tarball in a temporary consumer to verify its executable and a read-only API request.
+
+Run `npm pack` in the repository to create the tarball.
+Run `npm install <tarball-path>` in a temporary consumer directory.
+Run `npx ipfix --version` to verify the executable.
+Run `npx ipfix ready --json` with `IPFIX_URL` set to a test daemon URL.

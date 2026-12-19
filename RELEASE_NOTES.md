@@ -6,6 +6,10 @@
 
 - Update the shared runtime dependency to version 21.0.0.
 
+### Fixed
+
+- Include resource filters in IP enrichment requests.
+
 ## 20.1.0 — 2026-12-17
 
 ### Changed

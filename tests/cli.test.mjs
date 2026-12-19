@@ -267,9 +267,9 @@ test("handles API passthrough and IP enrichment", async () => {
     printer: output,
   });
   expect(output.log.mock.calls.at(-1)[0]).toContain('"_meta"');
-  await invoke({ argv: ["enrich", "--ip", "2001:db8::1"], env, fetchImpl, printer: output });
+  await invoke({ argv: ["enrich", "--ip", "::1", "--hours", "2"], env, fetchImpl });
   expect(fetchImpl.mock.calls[0][0]).toBe("https://api.example/api/summary");
-  expect(fetchImpl.mock.calls[1][0]).toContain("ip=2001%3Adb8%3A%3A1");
+  expect(fetchImpl.mock.calls[1][0]).toContain("hours=2&ip=%3A%3A1");
   await invoke({ argv: ["api"], env, fetchImpl, printer: output, exit });
   expect(exit).toHaveBeenCalledWith(2);
   await invoke({ argv: ["api", "/api/summary", "extra"], env, fetchImpl, printer: output, exit });

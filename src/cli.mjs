@@ -100,7 +100,7 @@ export default async function run({
     const apiResource = resource === "enrich" ? "ip-enrichment" : resource;
     let path = api.pathFor(apiResource, args, opts);
     if (resource === "enrich") {
-      path += `?ip=${encodeURIComponent(opts.ip)}`;
+      path += `${path.includes("?") ? "&" : "?"}ip=${encodeURIComponent(opts.ip)}`;
     }
     const result = await api.get(path, { env, homeDir, fsImpl, fetchImpl }, config);
     return printResult(result.body, result, output, printer);
