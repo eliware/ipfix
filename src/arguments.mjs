@@ -30,6 +30,8 @@ function validateCommand(args, opts) {
     }
   }
   if (command === "api" && args.length !== 2) return "Usage: ipfix api <path>";
+  if (command === "api" && (/^[a-z][a-z\d+.-]*:/i.test(action) || action.startsWith("//")))
+    return "API paths must be relative";
   if (command === "flows") {
     if (args.length > 3 || (action && action !== "get")) return "Usage: ipfix flows [get <id>]";
     if (action === "get" && !(opts.id || value)) return "Usage: ipfix flows get <id>";

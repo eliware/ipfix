@@ -23,6 +23,8 @@ test.each([
   [["config", "show", "extra"], "Usage: ipfix config [show|path|unset]"],
   [["config", "show", "extra", "another"], "Usage: ipfix config [show|path|unset]"],
   [["api"], "Usage: ipfix api <path>"],
+  [["api", "//other.example"], "API paths must be relative"],
+  [["api", "https://other.example"], "API paths must be relative"],
   [["api", "/api/summary", "extra"], "Usage: ipfix api <path>"],
   [["flows", "get"], "Usage: ipfix flows get <id>"],
   [["flows", "get", "1", "--id", "2"], "Provide the flow ID once."],

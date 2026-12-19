@@ -9,6 +9,8 @@
 ### Fixed
 
 - Include resource filters in IP enrichment requests.
+- Reject absolute API paths during argument validation.
+- Encode selected strings when the CLI requests JSON output.
 
 ## 20.1.0 — 2026-12-17
 

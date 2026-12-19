@@ -15,6 +15,7 @@ test("selects nested values and renders templates", () => {
 test("formats JSON, flow summaries, flow lists, status, and fallback values", () => {
   expect(output.formatValue({ ok: true }, { json: true })).toContain('"ok": true');
   expect(output.formatValue("ready", {})).toBe("ready");
+  expect(output.formatValue("ready", { json: true })).toBe('"ready"');
   expect(output.formatValue({ totals: {}, topTalkers: [] }, {})).toContain("Top talkers:");
   expect(output.formatValue({ totals: {}, topTalkers: [{}] }, {})).toContain("? → ?  0 bytes");
   expect(
