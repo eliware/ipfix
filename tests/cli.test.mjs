@@ -20,7 +20,7 @@ test("prints help and the package version without starting runtime handlers", as
   await invoke({ argv: ["--help"], printer: output });
   expect(output.log.mock.calls[0][0]).toContain("Usage: ipfix");
   await invoke({ argv: ["--version"], printer: output });
-  expect(output.log).toHaveBeenLastCalledWith("20.1.0");
+  expect(output.log).toHaveBeenLastCalledWith("21.0.0");
   await invoke({ argv: ["summary", "--version"], printer: output });
   await invoke({ argv: ["summary", "--help"], printer: output });
   await invoke({ argv: ["--json", "--help", "summary"], printer: output });
