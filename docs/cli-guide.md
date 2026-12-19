@@ -79,6 +79,10 @@ Put options before or after the command.
 Specify a value after any option that needs one.
 The CLI rejects unknown options and missing values.
 The CLI rejects unsupported formats and unexpected arguments.
+The CLI rejects absolute API URLs and paths that start with `//`.
+
+The `enrich` command accepts resource filters such as `--hours`.
+For example, `ipfix enrich --ip 192.0.2.10 --hours 2` requests enrichment for a two-hour window.
 
 Each ordinary HTTP request waits no longer than 15 seconds for a response.
 The `events` command waits no longer than 15 seconds for response headers.
@@ -98,6 +102,7 @@ The dot path does not support full jq expressions.
 
 Use `--template` to format a short response string.
 Use `--json` for stable output in scripts.
+When you select a string with `--jq`, `--json` includes the JSON quotes.
 `events --json` prints one JSON object on each event line.
 Metrics responses use Prometheus text from the API.
 Errors go to stderr.
