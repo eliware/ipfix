@@ -16,7 +16,7 @@ test("reads JSON and text responses and clears request timers", async () => {
     status: 200,
   });
   fetchImpl.mockResolvedValue({ ok: true, status: 204, text: async () => "plain" });
-  await expect(request.requestText("https://api.example", { fetchImpl })).resolves.toMatchObject({
+  await expect(request.requestJson("https://api.example", { fetchImpl })).resolves.toMatchObject({
     body: "plain",
   });
   fetchImpl.mockResolvedValue({ ok: true, status: 204, text: async () => "" });

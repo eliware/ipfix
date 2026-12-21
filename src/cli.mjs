@@ -1,5 +1,4 @@
-import os from "node:os";
-import fs from "node:fs";
+import defaults from "./cli/defaults.mjs";
 import { createLogger, redactText } from "@eliware/common";
 import VERSION from "../package.json" with { type: "json" };
 import writeHelp from "./help.mjs";
@@ -24,8 +23,8 @@ export default async function run({
   argv = process.argv.slice(2),
   env = process.env,
   printer = console,
-  homeDir = os.homedir(),
-  fsImpl = fs,
+  homeDir = defaults.homeDir(),
+  fsImpl = defaults.fsImpl,
   fetchImpl = fetch,
   logger: loggerInstance = logger,
   exit = (code) => {

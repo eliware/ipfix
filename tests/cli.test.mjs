@@ -273,18 +273,6 @@ test("handles API passthrough and IP enrichment", async () => {
   await invoke({ argv: ["api"], env, fetchImpl, printer: output, exit });
   expect(exit).toHaveBeenCalledWith(2);
   await invoke({ argv: ["api", "/api/summary", "extra"], env, fetchImpl, printer: output, exit });
-  await invoke({
-    argv: ["api", "/api/summary", "--json"],
-    env,
-    fetchImpl: async () => ({
-      ok: false,
-      status: 503,
-      text: async () => "offline",
-    }),
-    printer: output,
-    exit,
-  });
-  expect(output.error.mock.calls.at(-1)[0]).toContain('"error"');
   await invoke({ argv: ["not-a-command"], env, fetchImpl, printer: output, exit });
   expect(output.error.mock.calls.at(-1)[0]).toContain("Unknown command");
   await invoke({

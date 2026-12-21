@@ -29,8 +29,4 @@ async function requestJson(url, { timeoutMs = 15000, fetchImpl }) {
   }
 }
 
-async function requestText(url, options) {
-  return requestJson(url, options);
-}
-
-export default { joinUrl, requestJson, requestText };
+export default { joinUrl, requestJson };
