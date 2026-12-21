@@ -7,6 +7,7 @@ import parseArguments from "./arguments.mjs";
 import catalog from "./cli/catalog.mjs";
 import config from "./config.mjs";
 import request from "./request.mjs";
+import printResult from "./output/api-result.mjs";
 import outputPrinter from "./output.mjs";
 import setupRuntime from "./runtime.mjs";
 import suggestCommand from "./suggestions.mjs";
@@ -16,18 +17,8 @@ import streamEvents from "./events.mjs";
 const { activeUrl, configPath, normalizeUrl, readConfig, unsetConfig, writeConfig } = config;
 const { commands } = catalog;
 const { joinUrl, requestJson } = request;
-const { printValue } = outputPrinter;
 
 const logger = createLogger({ format: "json", timestamp: true, keys: ["token", "authorization"] });
-
-function printResult(body, result, output, printer) {
-  const value = output.json
-    ? body && typeof body === "object" && !Array.isArray(body)
-      ? { ...body, _meta: { status: result?.status, durationMs: result?.durationMs } }
-      : { data: body, _meta: { status: result?.status, durationMs: result?.durationMs } }
-    : body;
-  return printValue(value, output, printer);
-}
 
 export default async function run({
   argv = process.argv.slice(2),
@@ -78,7 +69,7 @@ export default async function run({
       }
       const saved = readConfig({ homeDir, fsImpl });
       const current = activeUrl({ env, homeDir, fsImpl });
-      return printValue(
+      return outputPrinter.printValue(
         { ...saved, activeUrl: current.url, source: current.source },
         output,
         printer,

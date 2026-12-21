@@ -1,3 +1,5 @@
+import redactUrlCredentials from "./output/credential-redaction.mjs";
+
 function selectJson(value, expression) {
   if (!expression || expression === ".") return value;
   return expression
@@ -17,26 +19,6 @@ function renderTemplate(value, template) {
     const selected = selectJson(value, key.trim().startsWith(".") ? key.trim() : `.${key.trim()}`);
     return selected == null ? "" : String(selected);
   });
-}
-
-function redactUrlCredentials(value) {
-  if (typeof value === "string") {
-    try {
-      const url = new URL(value);
-      if (!url.username && !url.password) return value;
-      url.username = "REDACTED";
-      url.password = "REDACTED";
-      return url.toString();
-    } catch {
-      return value;
-    }
-  }
-  if (Array.isArray(value)) return value.map(redactUrlCredentials);
-  if (value && typeof value === "object")
-    return Object.fromEntries(
-      Object.entries(value).map(([key, item]) => [key, redactUrlCredentials(item)]),
-    );
-  return value;
 }
 
 function formatValue(value, { json, jq, template }) {
