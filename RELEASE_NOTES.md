@@ -1,5 +1,11 @@
 # Release Notes
 
+## 24.0.0 — 2026-12-21
+
+### Changed
+
+- Update the shared runtime and test dependencies to version 24.0.0.
+
 ## 21.0.0 — 2026-12-19
 
 ### Changed
