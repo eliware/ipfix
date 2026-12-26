@@ -45,14 +45,21 @@ export default async function streamEvents({
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
   let buffer = "";
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    buffer += decoder.decode(value, { stream: true });
-    const chunks = buffer.split("\n\n");
-    buffer = chunks.pop();
-    for (const chunk of chunks) printEventChunk(chunk, json, printer);
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const chunks = buffer.split("\n\n");
+      buffer = chunks.pop();
+      for (const chunk of chunks) printEventChunk(chunk, json, printer);
+    }
+    buffer += decoder.decode();
+    if (buffer) printEventChunk(buffer, json, printer);
+  } catch (error) {
+    try {
+      await reader.cancel();
+    } catch {}
+    throw error;
   }
-  buffer += decoder.decode();
-  if (buffer) printEventChunk(buffer, json, printer);
 }

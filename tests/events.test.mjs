@@ -138,3 +138,22 @@ test("ignores events without data", async () => {
   });
   expect(printer.log).not.toHaveBeenCalled();
 });
+
+test("cancels the reader after an invalid event", async () => {
+  const cancel = jest.fn().mockRejectedValue(new Error("cancel failed"));
+  const reader = {
+    read: async () => ({ done: false, value: new TextEncoder().encode("data: invalid\n\n") }),
+    cancel,
+  };
+  await expect(
+    streamEvents({
+      env: { IPFIX_URL: "https://api.example" },
+      fetchImpl: async () => ({ ok: true, body: { getReader: () => reader } }),
+      json: true,
+      printer: { log: jest.fn() },
+      opts: {},
+      config: { activeUrl: ({ env }) => ({ url: env.IPFIX_URL }) },
+    }),
+  ).rejects.toThrow(SyntaxError);
+  expect(cancel).toHaveBeenCalled();
+});
