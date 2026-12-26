@@ -2,6 +2,19 @@ import request from "./request.mjs";
 
 const { joinUrl } = request;
 
+function printEventChunk(chunk, json, printer) {
+  const items = chunk
+    .split("\n")
+    .filter((line) => line.startsWith("data:"))
+    .map((line) => JSON.parse(line.slice(5).trim()));
+  for (const item of items) {
+    const text = json
+      ? JSON.stringify(item)
+      : `${item.totals?.flows ?? 0} flows, ${item.totals?.bytes ?? 0} bytes`;
+    printer.log(text);
+  }
+}
+
 export default async function streamEvents({
   env,
   homeDir,
@@ -37,17 +50,7 @@ export default async function streamEvents({
     buffer += decoder.decode(value, { stream: true });
     const chunks = buffer.split("\n\n");
     buffer = chunks.pop();
-    for (const chunk of chunks) {
-      const items = chunk
-        .split("\n")
-        .filter((line) => line.startsWith("data:"))
-        .map((line) => JSON.parse(line.slice(5).trim()));
-      for (const item of items) {
-        const text = json
-          ? JSON.stringify(item)
-          : `${item.totals?.flows ?? 0} flows, ${item.totals?.bytes ?? 0} bytes`;
-        printer.log(text);
-      }
-    }
+    for (const chunk of chunks) printEventChunk(chunk, json, printer);
   }
+  if (buffer) printEventChunk(buffer, json, printer);
 }

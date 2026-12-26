@@ -25,6 +25,8 @@ test.each([
   [["api"], "Usage: ipfix api <path>"],
   [["api", "//other.example"], "API paths must be relative"],
   [["api", "https://other.example"], "API paths must be relative"],
+  [["api", "/../other"], "API paths cannot include dot segments"],
+  [["events", "--hours", "nope"], "Invalid --hours value: nope. Use a positive number."],
   [["api", "/api/summary", "extra"], "Usage: ipfix api <path>"],
   [["flows", "get"], "Usage: ipfix flows get <id>"],
   [["flows", "get", "1", "--id", "2"], "Provide the flow ID once."],

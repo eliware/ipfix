@@ -76,3 +76,23 @@ test("prints human-readable event totals", async () => {
   });
   expect(printer.log).toHaveBeenCalledWith("0 flows, 0 bytes");
 });
+
+test("prints the final event when the stream closes without a blank line", async () => {
+  const values = [
+    { done: false, value: new TextEncoder().encode('data: {"x":1}') },
+    { done: true },
+  ];
+  const printer = { log: jest.fn() };
+  await streamEvents({
+    env: { IPFIX_URL: "https://api.example" },
+    fetchImpl: async () => ({
+      ok: true,
+      body: { getReader: () => ({ read: async () => values.shift() }) },
+    }),
+    json: true,
+    printer,
+    opts: {},
+    config: { activeUrl: ({ env }) => ({ url: env.IPFIX_URL }) },
+  });
+  expect(printer.log).toHaveBeenCalledWith('{"x":1}');
+});
