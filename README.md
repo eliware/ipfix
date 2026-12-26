@@ -25,7 +25,7 @@ Read-only command-line client for querying and exporting network-flow data from 
 
 The CLI reads health, readiness, flow, inventory, metrics, and diagnostic data from `ipfixd`.
 It supports filters, JSON output, exports, and server-sent event streams.
-Package keywords are `api-client`, `cli`, `csv`, `flow-data`, `ipfix`, `json`, and `network-telemetry`.
+Package keywords are `api-client`, `cli`, `csv`, `enterprise-linux`, `flow-data`, `ipfix`, `json`, and `network-telemetry`.
 
 ## Requirements
 
