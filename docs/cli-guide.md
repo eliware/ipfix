@@ -1,6 +1,7 @@
 # ipfix CLI guide
 
 The `ipfix` CLI reads data from an `ipfixd` HTTP API.
+The CLI supports Enterprise Linux (EL) only.
 API requests use `GET` and do not modify daemon data.
 
 ## Setup
@@ -14,7 +15,6 @@ The `init` command checks `/ready` before it writes the config file.
 It accepts a response with `ready: true`, `status: "ok"`, or `status: "ready"`.
 On POSIX systems, `init` creates the config directory with mode `0700`.
 It creates the config file with mode `0600`.
-Node.js does not apply these mode values on Windows.
 
 The `config` command defaults to `show`.
 Run `config path` to print the config path.
