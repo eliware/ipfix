@@ -32,7 +32,8 @@ function validateCommand(args, opts) {
   if (command === "api" && args.length !== 2) return "Usage: ipfix api <path>";
   if (command === "api" && (/^[a-z][a-z\d+.-]*:/i.test(action) || action.startsWith("//")))
     return "API paths must be relative";
-  if (command === "api" && hasDotSegments(action)) return "API paths cannot include dot segments";
+  if (command === "api" && hasInvalidApiPath(action))
+    return "API paths must stay within the configured API base URL";
   if (
     command === "events" &&
     opts.hours !== undefined &&
@@ -69,14 +70,19 @@ function validateCommand(args, opts) {
   return null;
 }
 
-function hasDotSegments(action) {
+function hasInvalidApiPath(action) {
+  if (/%(?:2f|5c)/iu.test(action)) return true;
   let path;
   try {
     path = decodeURIComponent(action.split(/[?#]/, 1)[0]);
   } catch {
     return true;
   }
-  return path.includes("\\") || path.split("/").some((part) => part === "." || part === "..");
+  return (
+    path.startsWith("//") ||
+    path.includes("\\") ||
+    path.split("/").some((part) => part === "." || part === "..")
+  );
 }
 
 export default function parseArguments(argv) {

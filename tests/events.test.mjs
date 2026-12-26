@@ -78,8 +78,10 @@ test("prints human-readable event totals", async () => {
 });
 
 test("prints the final event when the stream closes without a blank line", async () => {
+  const encoded = new TextEncoder().encode('data: {"x":"€"}');
   const values = [
-    { done: false, value: new TextEncoder().encode('data: {"x":1}') },
+    { done: false, value: encoded.subarray(0, encoded.length - 1) },
+    { done: false, value: encoded.subarray(encoded.length - 1) },
     { done: true },
   ];
   const printer = { log: jest.fn() };
@@ -94,5 +96,5 @@ test("prints the final event when the stream closes without a blank line", async
     opts: {},
     config: { activeUrl: ({ env }) => ({ url: env.IPFIX_URL }) },
   });
-  expect(printer.log).toHaveBeenCalledWith('{"x":1}');
+  expect(printer.log).toHaveBeenCalledWith('{"x":"€"}');
 });

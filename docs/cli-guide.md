@@ -44,7 +44,7 @@ The CLI keeps the stored URL unchanged and uses it unless `IPFIX_URL` overrides 
 | `ipfix performance`                | Show query, rollup, and backup diagnostics. | Accepts resource filters.                                                                                   |
 | `ipfix benchmarks`                 | Show recorded API benchmark results.        | Accepts resource filters.                                                                                   |
 | `ipfix events`                     | Stream server-sent events.                  | Runs until the process stops. `--hours` sets the history window.                                            |
-| `ipfix api <path>`                 | Send a read-only GET request.               | Requires one relative API path. Do not add a `--` delimiter.                                                |
+| `ipfix api <path>`                 | Send a read-only GET request.               | Resolves one relative path under the configured API base URL. Do not add a `--` delimiter.                  |
 
 ## Options
 

@@ -52,5 +52,6 @@ export default async function streamEvents({
     buffer = chunks.pop();
     for (const chunk of chunks) printEventChunk(chunk, json, printer);
   }
+  buffer += decoder.decode();
   if (buffer) printEventChunk(buffer, json, printer);
 }
