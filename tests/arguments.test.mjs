@@ -27,6 +27,8 @@ test.each([
   [["api", "https://other.example"], "API paths must be relative"],
   [["api", "/../other"], "API paths cannot include dot segments"],
   [["api", "/api/%2e%2e/ready"], "API paths cannot include dot segments"],
+  [["api", "/api/%2e%2e%2fready"], "API paths cannot include dot segments"],
+  [["api", "/api/%zz"], "API paths cannot include dot segments"],
   [["events", "--hours", "nope"], "Invalid --hours value: nope. Use a positive number."],
   [["events", "--hours", "0"], "Invalid --hours value: 0. Use a positive number."],
   [["api", "/api/summary", "extra"], "Usage: ipfix api <path>"],

@@ -46,6 +46,12 @@ test("formats JSON, flow summaries, flow lists, status, and fallback values", ()
   expect(output.formatValue({ name: "x" }, {})).toContain('"name"');
 });
 
+test("renders templates from the full response when jq is also selected", () => {
+  expect(
+    output.formatValue({ totals: { flows: 3 } }, { jq: ".totals", template: "{{totals.flows}}" }),
+  ).toBe("3");
+});
+
 test("prints through the supplied printer", () => {
   const printer = { log: jest.fn() };
   output.printValue({ ok: true }, { json: true }, printer);

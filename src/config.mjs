@@ -33,6 +33,7 @@ function normalizeUrl(value) {
   }
   if (!["http:", "https:"].includes(parsed.protocol))
     throw new Error("URL must use http:// or https://");
+  if (parsed.username || parsed.password) throw new Error("URL must not contain credentials");
   return parsed.toString().replace(/\/$/, "");
 }
 

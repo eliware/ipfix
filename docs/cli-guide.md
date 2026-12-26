@@ -25,26 +25,26 @@ The CLI keeps the stored URL unchanged and uses it unless `IPFIX_URL` overrides 
 
 ## Commands
 
-| Command                            | Purpose                                     | Arguments and defaults                                                                  |
-| ---------------------------------- | ------------------------------------------- | --------------------------------------------------------------------------------------- |
-| `ipfix init <url>`                 | Check readiness and save the API URL.       | Requires an absolute HTTP or HTTPS URL. Replaces the saved URL after `/ready` succeeds. |
-| `ipfix config [show\|path\|unset]` | Show or remove local config.                | Defaults to `show`.                                                                     |
-| `ipfix health`                     | Show collector and database health.         | Accepts resource filters.                                                               |
-| `ipfix ready`                      | Check API readiness at `/ready`.            | Accepts resource filters.                                                               |
-| `ipfix summary`                    | Show flow totals and top talkers.           | Accepts resource filters.                                                               |
-| `ipfix views`                      | Show aggregated flow views.                 | Accepts resource filters.                                                               |
-| `ipfix flows`                      | List flows.                                 | Accepts resource filters.                                                               |
-| `ipfix flows get <id>`             | Read one flow.                              | Use the positional ID or `--id <id>`. Do not provide both.                              |
-| `ipfix quality`                    | Show data-quality metrics.                  | Accepts resource filters.                                                               |
-| `ipfix alerts`                     | Show active alerts.                         | Accepts resource filters.                                                               |
-| `ipfix inventory`                  | Show inventory status.                      | Accepts resource filters.                                                               |
-| `ipfix enrich --ip <address>`      | Read IP enrichment data.                    | Requires an IP address.                                                                 |
-| `ipfix export`                     | Export flow data.                           | Accepts resource filters.                                                               |
-| `ipfix metrics`                    | Print Prometheus metrics.                   | Accepts resource filters.                                                               |
-| `ipfix performance`                | Show query, rollup, and backup diagnostics. | Accepts resource filters.                                                               |
-| `ipfix benchmarks`                 | Show recorded API benchmark results.        | Accepts resource filters.                                                               |
-| `ipfix events`                     | Stream server-sent events.                  | Runs until the process stops. `--hours` sets the history window.                        |
-| `ipfix api <path>`                 | Send a read-only GET request.               | Requires one relative API path. Do not add a `--` delimiter.                            |
+| Command                            | Purpose                                     | Arguments and defaults                                                                                      |
+| ---------------------------------- | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `ipfix init <url>`                 | Check readiness and save the API URL.       | Requires an absolute HTTP or HTTPS URL without credentials. Replaces the saved URL after `/ready` succeeds. |
+| `ipfix config [show\|path\|unset]` | Show or remove local config.                | Defaults to `show`.                                                                                         |
+| `ipfix health`                     | Show collector and database health.         | Accepts resource filters.                                                                                   |
+| `ipfix ready`                      | Check API readiness at `/ready`.            | Accepts resource filters.                                                                                   |
+| `ipfix summary`                    | Show flow totals and top talkers.           | Accepts resource filters.                                                                                   |
+| `ipfix views`                      | Show aggregated flow views.                 | Accepts resource filters.                                                                                   |
+| `ipfix flows`                      | List flows.                                 | Accepts resource filters.                                                                                   |
+| `ipfix flows get <id>`             | Read one flow.                              | Use the positional ID or `--id <id>`. Do not provide both.                                                  |
+| `ipfix quality`                    | Show data-quality metrics.                  | Accepts resource filters.                                                                                   |
+| `ipfix alerts`                     | Show active alerts.                         | Accepts resource filters.                                                                                   |
+| `ipfix inventory`                  | Show inventory status.                      | Accepts resource filters.                                                                                   |
+| `ipfix enrich --ip <address>`      | Read IP enrichment data.                    | Requires an IP address.                                                                                     |
+| `ipfix export`                     | Export flow data.                           | Accepts resource filters.                                                                                   |
+| `ipfix metrics`                    | Print Prometheus metrics.                   | Accepts resource filters.                                                                                   |
+| `ipfix performance`                | Show query, rollup, and backup diagnostics. | Accepts resource filters.                                                                                   |
+| `ipfix benchmarks`                 | Show recorded API benchmark results.        | Accepts resource filters.                                                                                   |
+| `ipfix events`                     | Stream server-sent events.                  | Runs until the process stops. `--hours` sets the history window.                                            |
+| `ipfix api <path>`                 | Send a read-only GET request.               | Requires one relative API path. Do not add a `--` delimiter.                                                |
 
 ## Options
 
@@ -87,7 +87,7 @@ For example, `ipfix enrich --ip 192.0.2.10 --hours 2` requests enrichment for a 
 Each ordinary HTTP request waits no longer than 15 seconds for a response.
 The `events` command waits no longer than 15 seconds for response headers.
 After it receives headers, it reads the event stream until the server closes it or you stop the process.
-The stream can stay open while the server sends no events.
+The CLI has no idle timeout after response headers. The stream can stay open while the server sends no events.
 The API chooses defaults for omitted filters.
 
 ## Output
@@ -137,11 +137,11 @@ The format option suggests `csv` and `json`.
 
 ## Errors and exit codes
 
-| Exit code | Meaning                                        | Example                                                       |
-| --------- | ---------------------------------------------- | ------------------------------------------------------------- |
-| `0`       | The command or informational option succeeded. | `ipfix --help`                                                |
-| `1`       | A config or API request failed.                | Missing API URL or an HTTP error.                             |
-| `2`       | The command, argument, or option is invalid.   | Unknown command, missing option value, or unsupported format. |
+| Exit code | Meaning                                                  | Example                                                    |
+| --------- | -------------------------------------------------------- | ---------------------------------------------------------- |
+| `0`       | The command or informational option succeeded.           | `ipfix --help`                                             |
+| `1`       | A config or API request failed.                          | Missing API URL or an HTTP error.                          |
+| `2`       | The command, argument, URL, or config action is invalid. | `ipfix init invalid-url` or `ipfix config invalid-action`. |
 
 Run `ipfix init <url>` or set `IPFIX_URL` when the CLI reports a missing API URL.
 Check that `/ready` returns an accepted readiness response when setup fails.

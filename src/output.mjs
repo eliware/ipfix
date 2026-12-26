@@ -23,7 +23,7 @@ function renderTemplate(value, template) {
 
 function formatValue(value, { json, jq, template }) {
   const selected = redactUrlCredentials(selectJson(value, jq));
-  if (template) return renderTemplate(selected, template);
+  if (template) return renderTemplate(redactUrlCredentials(value), template);
   if (json) return JSON.stringify(selected, null, 2);
   if (typeof selected !== "object" || selected === null)
     return typeof selected === "string" ? selected : JSON.stringify(selected, null, 2);

@@ -21,6 +21,9 @@ test("normalizes supported URLs and rejects invalid schemes", () => {
   expect(config.normalizeUrl("http://collector.example")).toBe("http://collector.example");
   expect(() => config.normalizeUrl("no-url")).toThrow("absolute http:// or https:// URL");
   expect(() => config.normalizeUrl("file:///tmp/api")).toThrow("http:// or https://");
+  expect(() => config.normalizeUrl("https://user:password@collector.example")).toThrow(
+    "URL must not contain credentials",
+  );
 });
 
 test("reports file system errors other than missing files", () => {

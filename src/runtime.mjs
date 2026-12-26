@@ -1,4 +1,5 @@
-import { registerHandlers, registerSignals } from "@eliware/common";
+import { registerHandlers } from "@eliware/common/errors";
+import { registerSignals } from "@eliware/common/signals";
 
 function createCleanupError(errors, message, registration, cause = errors[0]) {
   const error = new AggregateError(errors, message, { cause });
