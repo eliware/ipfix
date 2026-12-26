@@ -37,10 +37,17 @@ function validateCommand(args, opts) {
     action
       .split(/[?#]/, 1)[0]
       .split("/")
-      .some((part) => part === "." || part === "..")
+      .some((part) => {
+        const decoded = part.replace(/%2e/giu, ".");
+        return decoded === "." || decoded === "..";
+      })
   )
     return "API paths cannot include dot segments";
-  if (command === "events" && opts.hours !== undefined && !/^\d+(?:\.\d+)?$/.test(opts.hours))
+  if (
+    command === "events" &&
+    opts.hours !== undefined &&
+    (!/^\d+(?:\.\d+)?$/.test(opts.hours) || Number(opts.hours) <= 0)
+  )
     return `Invalid --hours value: ${opts.hours}. Use a positive number.`;
   if (command === "flows") {
     if (args.length > 3 || (action && action !== "get")) return "Usage: ipfix flows [get <id>]";
