@@ -47,5 +47,5 @@ Run the full `npm test` suite for final validation before a commit.
 Keep `--help` and `--version` read-only.
 Document each command, argument, default, error, and exit code.
 Keep API access read-only.
-Use Eliware Common for logging, redaction, process errors, and signal cleanup.
+Use eliware common for logging, redaction, process errors, and signal cleanup.
 Keep shell completions aligned with the public command and option names.

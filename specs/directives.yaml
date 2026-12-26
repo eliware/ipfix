@@ -1,5 +1,5 @@
-version: "24.0"
-description: Repository-specific guidance for the Eliware IPFIX CLI.
+version: "26.0"
+description: Repository-specific guidance for the eliware ipfix CLI.
 directives:
   - id: E-1081.0
     dos:
