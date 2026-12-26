@@ -87,6 +87,14 @@ test("rejects unknown options and unsupported formats before requests", async ()
   expect(fetchImpl).not.toHaveBeenCalled();
 });
 
+test("returns the usage exit code for invalid event windows", async () => {
+  const output = printer();
+  const exit = jest.fn();
+  await invoke({ argv: ["events", "--hours", "0"], printer: output, exit });
+  expect(output.error).toHaveBeenCalledWith("Invalid --hours value: 0. Use a positive number.");
+  expect(exit).toHaveBeenCalledWith(2);
+});
+
 test("reports unknown commands and missing API configuration", async () => {
   const output = printer();
   const exit = jest.fn();

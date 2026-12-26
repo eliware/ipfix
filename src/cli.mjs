@@ -102,7 +102,7 @@ export default async function run({
     if (error?.status) errorOutput.status = error.status;
     printer.error(json ? JSON.stringify(errorOutput) : message);
     const usageError =
-      /^(Unknown command|Unknown config action|Usage:|URL must|Invalid --format|API paths must)/u.test(
+      /^(Unknown command|Unknown config action|Usage:|URL must|Invalid --format|Invalid --hours|API paths must)/u.test(
         message,
       );
     exit(usageError ? 2 : 1);

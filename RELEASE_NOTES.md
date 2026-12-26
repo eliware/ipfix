@@ -14,6 +14,7 @@
 - Keep API requests on the configured base URL and reject encoded path traversal.
 - Process complete server-sent events at stream end and combine multiple data lines.
 - Cancel event streams after malformed event data.
+- Return exit code 2 for invalid event-window values.
 
 ## 24.0.0 — 2026-12-21
 
