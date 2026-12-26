@@ -9,6 +9,11 @@
 - Use lowercase @eliware package names in reader-facing guidance.
 - Limit documented platform support to Enterprise Linux.
 
+### Fixed
+
+- Keep API requests on the configured base URL and reject encoded path traversal.
+- Process complete server-sent events at stream end and combine multiple data lines.
+
 ## 24.0.0 — 2026-12-21
 
 ### Changed
