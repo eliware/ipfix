@@ -79,6 +79,7 @@ function hasInvalidApiPath(action) {
     return true;
   }
   return (
+    path.includes("%") ||
     path.startsWith("//") ||
     path.includes("\\") ||
     path.split("/").some((part) => part === "." || part === "..")

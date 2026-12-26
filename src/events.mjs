@@ -3,16 +3,17 @@ import request from "./request.mjs";
 const { joinUrl } = request;
 
 function printEventChunk(chunk, json, printer) {
-  const items = chunk
+  const data = chunk
     .split("\n")
     .filter((line) => line.startsWith("data:"))
-    .map((line) => JSON.parse(line.slice(5).trim()));
-  for (const item of items) {
-    const text = json
-      ? JSON.stringify(item)
-      : `${item.totals?.flows ?? 0} flows, ${item.totals?.bytes ?? 0} bytes`;
-    printer.log(text);
-  }
+    .map((line) => line.slice(5).trim())
+    .join("\n");
+  if (!data) return;
+  const item = JSON.parse(data);
+  const text = json
+    ? JSON.stringify(item)
+    : `${item.totals?.flows ?? 0} flows, ${item.totals?.bytes ?? 0} bytes`;
+  printer.log(text);
 }
 
 export default async function streamEvents({

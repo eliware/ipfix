@@ -98,3 +98,43 @@ test("prints the final event when the stream closes without a blank line", async
   });
   expect(printer.log).toHaveBeenCalledWith('{"x":"€"}');
 });
+
+test("joins multiple data lines into one event", async () => {
+  const values = [
+    { done: false, value: new TextEncoder().encode('data: {"x":\ndata: 1}\n\n') },
+    { done: true },
+  ];
+  const printer = { log: jest.fn() };
+  await streamEvents({
+    env: { IPFIX_URL: "https://api.example" },
+    fetchImpl: async () => ({
+      ok: true,
+      body: { getReader: () => ({ read: async () => values.shift() }) },
+    }),
+    json: true,
+    printer,
+    opts: {},
+    config: { activeUrl: ({ env }) => ({ url: env.IPFIX_URL }) },
+  });
+  expect(printer.log).toHaveBeenCalledWith('{"x":1}');
+});
+
+test("ignores events without data", async () => {
+  const values = [
+    { done: false, value: new TextEncoder().encode("event: ping\n\n") },
+    { done: true },
+  ];
+  const printer = { log: jest.fn() };
+  await streamEvents({
+    env: { IPFIX_URL: "https://api.example" },
+    fetchImpl: async () => ({
+      ok: true,
+      body: { getReader: () => ({ read: async () => values.shift() }) },
+    }),
+    json: true,
+    printer,
+    opts: {},
+    config: { activeUrl: ({ env }) => ({ url: env.IPFIX_URL }) },
+  });
+  expect(printer.log).not.toHaveBeenCalled();
+});
