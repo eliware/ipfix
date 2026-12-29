@@ -1,7 +1,7 @@
 function joinUrl(base, apiPath) {
   if (/^[a-z][a-z\d+.-]*:/i.test(apiPath) || apiPath.startsWith("//"))
     throw new Error("API paths must be relative");
-  return `${base.replace(/\/$/, "")}/${apiPath.replace(/^\//, "")}`;
+  return new URL(apiPath.replace(/^\/+/, ""), `${base.replace(/\/+$/, "")}/`).toString();
 }
 
 async function requestJson(url, { timeoutMs = 15000, fetchImpl }) {

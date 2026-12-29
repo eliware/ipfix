@@ -3,6 +3,9 @@ import request from "../src/request.mjs";
 
 test("joins only relative API paths", () => {
   expect(request.joinUrl("https://api.example/", "/ready")).toBe("https://api.example/ready");
+  expect(request.joinUrl("https://api.example/base", "/api/summary")).toBe(
+    "https://api.example/base/api/summary",
+  );
   expect(() => request.joinUrl("https://api.example", "https://other.example")).toThrow("relative");
   expect(() => request.joinUrl("https://api.example", "//other.example")).toThrow("relative");
 });

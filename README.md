@@ -57,7 +57,7 @@ Keep credentials, secret values, private data, and runtime state out of Git. The
 
 ## Configuration
 
-The CLI reads `IPFIX_URL` or the URL in `~/.ipfix/config.json`. The `ipfix init <url>` command checks readiness and writes that file.
+The CLI reads `IPFIX_URL` or the URL in `~/.ipfix/config.json`. `IPFIX_URL` has no default and is required for API commands. The `ipfix init <url>` command accepts an absolute HTTP or HTTPS URL without credentials, checks `/ready`, and writes the URL to that file. It creates the config directory with mode `0700` and the file with mode `0600` on POSIX systems.
 
 ## Commands
 
