@@ -136,11 +136,11 @@ The format option suggests `csv` and `json`.
 
 ## Errors and exit codes
 
-| Exit code | Meaning                                                  | Example                                                    |
-| --------- | -------------------------------------------------------- | ---------------------------------------------------------- |
-| `0`       | The command or informational option succeeded.           | `ipfix --help`                                             |
-| `1`       | A config or API request failed.                          | Missing API URL or an HTTP error.                          |
-| `2`       | The command, argument, URL, or config action is invalid. | `ipfix init invalid-url` or `ipfix config invalid-action`. |
+| Exit code | Meaning                                                    | Example                                           |
+| --------- | ---------------------------------------------------------- | ------------------------------------------------- |
+| `0`       | The command or informational option succeeded.             | `ipfix --help`                                    |
+| `1`       | An API request or configuration operation failed.          | An HTTP error.                                    |
+| `2`       | The command, argument, URL, or required config is invalid. | Missing API URL or `ipfix config invalid-action`. |
 
 Run `ipfix init <url>` or set `IPFIX_URL` when the CLI reports a missing API URL.
 Check that `/ready` returns an accepted readiness response when setup fails.

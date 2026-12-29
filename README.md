@@ -65,7 +65,7 @@ Run `ipfix --help` for the complete command list. See the [CLI guide](docs/cli-g
 
 ## Exit codes
 
-The CLI returns `0` when a command succeeds. It returns `1` when an API request or configuration operation fails. It returns `2` when a command, argument, URL, or config action is invalid.
+The CLI returns `0` when a command succeeds. It returns `1` when an API request or configuration operation fails. It returns `2` when a command, argument, URL, config action, or required API URL is invalid.
 
 ## Support
 

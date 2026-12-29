@@ -1,5 +1,6 @@
 import defaults from "./cli/defaults.mjs";
-import { createLogger, redactText } from "@eliware/common";
+import { createLogger } from "@eliware/common/log";
+import { redactText } from "@eliware/common/redact";
 import VERSION from "../package.json" with { type: "json" };
 import writeHelp from "./help.mjs";
 import parseArguments from "./arguments.mjs";
