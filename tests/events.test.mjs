@@ -138,6 +138,30 @@ test("joins multiple data lines into one event", async () => {
   expect(printer.log).toHaveBeenCalledWith('{"x":1}');
 });
 
+test.each(["\r\n\r\n", "\r\r"])(
+  "parses events with alternate line endings %j",
+  async (separator) => {
+    const line = separator === "\r\r" ? "\r" : "\r\n";
+    const values = [
+      { done: false, value: new TextEncoder().encode(`data: {"x":1}${line}${line}`) },
+      { done: true },
+    ];
+    const printer = { log: jest.fn() };
+    await streamEvents({
+      env: { IPFIX_URL: "https://api.example" },
+      fetchImpl: async () => ({
+        ok: true,
+        body: { getReader: () => ({ read: async () => values.shift() }) },
+      }),
+      json: true,
+      printer,
+      opts: {},
+      config: { activeUrl: ({ env }) => ({ url: env.IPFIX_URL }) },
+    });
+    expect(printer.log).toHaveBeenCalledWith('{"x":1}');
+  },
+);
+
 test("ignores events without data", async () => {
   const values = [
     { done: false, value: new TextEncoder().encode("event: ping\n\n") },

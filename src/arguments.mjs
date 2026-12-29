@@ -72,6 +72,7 @@ function validateCommand(args, opts) {
 }
 
 function hasInvalidApiPath(action) {
+  if (action.includes("#")) return true;
   if (/%(?:2f|5c)/iu.test(action)) return true;
   let path;
   try {

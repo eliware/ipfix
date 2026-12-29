@@ -1,7 +1,6 @@
 # ipfix CLI guide
 
 The `ipfix` CLI reads data from an `ipfixd` HTTP API.
-The CLI supports Enterprise Linux (EL) only.
 API requests use `GET` and do not modify daemon data.
 
 ## Setup

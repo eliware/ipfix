@@ -29,7 +29,7 @@ Package keywords are `api-client`, `cli`, `csv`, `enterprise-linux`, `flow-data`
 
 ## Requirements
 
-Use Enterprise Linux (EL) and Node.js 26 or later. Run `npm test` to validate the repository.
+Use Node.js 26 or later. Run `npm test` to validate the repository.
 
 ## Setup
 

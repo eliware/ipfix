@@ -26,6 +26,7 @@ test.each([
   [["api"], "Usage: ipfix api <path>"],
   [["api", "//other.example"], "API paths must be relative"],
   [["api", "https://other.example"], "API paths must be relative"],
+  [["api", "/api/summary#fragment"], "API paths must stay within the configured API base URL"],
   [["api", "/../other"], "API paths must stay within the configured API base URL"],
   [["api", "/api/%2e%2e/ready"], "API paths must stay within the configured API base URL"],
   [["api", "/api/%252e%252e/ready"], "API paths must stay within the configured API base URL"],

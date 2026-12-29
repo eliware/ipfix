@@ -4,7 +4,7 @@ const { joinUrl } = request;
 
 function printEventChunk(chunk, json, printer) {
   const data = chunk
-    .split("\n")
+    .split(/\r\n|\r|\n/u)
     .filter((line) => line.startsWith("data:"))
     .map((line) => line.slice(5).trim())
     .join("\n");
@@ -61,7 +61,7 @@ export default async function streamEvents({
       const { done, value } = result;
       if (done) break;
       buffer += decoder.decode(value, { stream: true });
-      const chunks = buffer.split("\n\n");
+      const chunks = buffer.split(/\r\n\r\n|\r\r|\n\n/u);
       buffer = chunks.pop();
       for (const chunk of chunks) printEventChunk(chunk, json, printer);
     }
