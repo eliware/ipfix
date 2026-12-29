@@ -1,14 +1,16 @@
 export default function redactUrlCredentials(value) {
   if (typeof value === "string") {
-    try {
-      const url = new URL(value);
-      if (!url.username && !url.password) return value;
-      url.username = "REDACTED";
-      url.password = "REDACTED";
-      return url.toString();
-    } catch {
-      return value;
-    }
+    return value.replace(/https?:\/\/[^\s"'<>]+/giu, (candidate) => {
+      try {
+        const url = new URL(candidate);
+        if (!url.username && !url.password) return candidate;
+        url.username = "REDACTED";
+        url.password = "REDACTED";
+        return url.toString();
+      } catch {
+        return candidate;
+      }
+    });
   }
   if (Array.isArray(value)) return value.map(redactUrlCredentials);
   if (value && typeof value === "object")

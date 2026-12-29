@@ -11,5 +11,9 @@ test("formats config values without exposing URL credentials", () => {
   expect(displayed.url).not.toContain("secret");
   expect(displayed.url).toContain("REDACTED");
   expect(redactUrlCredentials("https://api.example")).toBe("https://api.example");
+  expect(redactUrlCredentials("https://user:secret@/invalid")).toBe("https://user:secret@/invalid");
+  expect(redactUrlCredentials("url=https://user:secret@api.example/path?token=value; done")).toBe(
+    "url=https://REDACTED:REDACTED@api.example/path?token=value; done",
+  );
   expect(redactUrlCredentials(["plain", null, 3])).toEqual(["plain", null, 3]);
 });
