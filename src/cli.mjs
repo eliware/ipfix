@@ -1,6 +1,7 @@
 import defaults from "./cli/defaults.mjs";
 import { createLogger } from "@eliware/common/log";
 import { redactText } from "@eliware/common/redact";
+import redactUrlCredentials from "./output/credential-redaction.mjs";
 import VERSION from "../package.json" with { type: "json" };
 import writeHelp from "./help.mjs";
 import parseArguments from "./arguments.mjs";
@@ -70,7 +71,7 @@ export default async function run({
       const saved = readConfig({ homeDir, fsImpl });
       const current = activeUrl({ env, homeDir, fsImpl });
       return outputPrinter.printValue(
-        { ...saved, activeUrl: current.url, source: current.source },
+        redactUrlCredentials({ ...saved, activeUrl: current.url, source: current.source }),
         output,
         printer,
       );
