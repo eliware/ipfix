@@ -2,17 +2,26 @@
 
 ## 27.0.0 — 2026-12-29
 
+### Added
+
+- Add Enterprise Linux to package keywords.
+
 ### Changed
 
 - Update the shared runtime and test dependencies to version 27.0.0.
 - Limit documented platform support to Enterprise Linux.
+- Use notification-only Knit workflows for pushes and version tags.
+- Use lowercase @eliware package names in reader-facing guidance.
 
 ### Fixed
 
 - Keep API requests on the configured base URL and reject encoded path traversal.
-- Process complete server-sent events at stream end and combine multiple data lines.
-- Cancel event streams after malformed event data.
+- Process complete server-sent events at stream end and support CR, LF, and CRLF line endings.
+- Cancel event streams after malformed JSON or 15 seconds without new data.
 - Return exit code 2 for invalid event-window values.
+- Apply dot-path selection to template input.
+- Redact credentials from URLs inside text and saved configuration output.
+- Document the current package validation commands and CLI behavior.
 
 ## 24.0.0 — 2026-12-21
 

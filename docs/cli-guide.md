@@ -12,6 +12,7 @@ Commands that query the API require a URL from one of these sources.
 
 The `init` command checks `/ready` before it writes the config file.
 It accepts a response with `ready: true`, `status: "ok"`, or `status: "ready"`.
+It rejects URLs that use a non-HTTP scheme or contain credentials.
 On POSIX systems, `init` creates the config directory with mode `0700`.
 It creates the config file with mode `0600`.
 
@@ -135,11 +136,11 @@ The format option suggests `csv` and `json`.
 
 ## Errors and exit codes
 
-| Exit code | Meaning                                                    | Example                                           |
-| --------- | ---------------------------------------------------------- | ------------------------------------------------- |
-| `0`       | The command or informational option succeeded.             | `ipfix --help`                                    |
-| `1`       | An API request or configuration operation failed.          | An HTTP error.                                    |
-| `2`       | The command, argument, URL, or required config is invalid. | Missing API URL or `ipfix config invalid-action`. |
+| Exit code | Meaning                                                    | Example                                                 |
+| --------- | ---------------------------------------------------------- | ------------------------------------------------------- |
+| `0`       | The command or informational option succeeded.             | `ipfix --help`                                          |
+| `1`       | An API request or configuration operation failed.          | An HTTP error.                                          |
+| `2`       | The command, argument, URL, or required config is invalid. | Missing API URL, an invalid URL, or an unknown command. |
 
 Run `ipfix init <url>` or set `IPFIX_URL` when the CLI reports a missing API URL.
 Check that `/ready` returns an accepted readiness response when setup fails.
