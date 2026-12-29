@@ -1,12 +1,10 @@
 # Release Notes
 
-## 26.0.0 — 2026-12-26
+## 27.0.0 — 2026-12-29
 
 ### Changed
 
-- Update the shared runtime and test dependencies to version 26.0.0.
-- Use notification-only Knit workflows for pushes and version tags.
-- Use lowercase @eliware package names in reader-facing guidance.
+- Update the shared runtime and test dependencies to version 27.0.0.
 - Limit documented platform support to Enterprise Linux.
 
 ### Fixed
