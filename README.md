@@ -45,7 +45,7 @@ Read [AGENTS.md](AGENTS.md) and the [specifications index](specs/README.md) befo
 
 ## Testing
 
-Run `npm test` to run the aggregate test suite. Run the lint, audit, format, format check, and pack commands separately.
+Run `npm test` to run the aggregate test suite. Run `npm run lint`, `npm run audit`, `npm run format`, `npm run format:check`, and `npm run pack` separately.
 
 ## Troubleshooting
 
