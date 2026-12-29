@@ -53,6 +53,7 @@ export default async function streamEvents({
         new Promise((_, reject) => {
           idleTimeout = setTimeout(() => {
             controller.abort();
+            void reader.cancel();
             reject(new Error("Event stream timed out after 15 seconds"));
           }, 15000);
         }),
@@ -67,6 +68,7 @@ export default async function streamEvents({
     buffer += decoder.decode();
     if (buffer) printEventChunk(buffer, json, printer);
   } catch (error) {
+    controller.abort();
     try {
       await reader.cancel();
     } catch {}

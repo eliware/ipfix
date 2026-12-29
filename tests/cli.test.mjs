@@ -108,6 +108,7 @@ test("reports unknown commands and missing API configuration", async () => {
   expect(output.error.mock.calls[0][0]).toContain('Did you mean "summary"');
   await invoke({ argv: ["ready"], env: {}, homeDir: "fake-home", fsImpl, printer: output, exit });
   expect(output.error.mock.calls[1][0]).toContain("No API URL configured");
+  expect(exit).toHaveBeenLastCalledWith(2);
 });
 
 test("runs config path, show, and unset actions", async () => {

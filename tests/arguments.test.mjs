@@ -21,6 +21,7 @@ test.each([
   [["init", "https://api.example", "extra"], "Usage: ipfix init <url>"],
   [["config", "wat"], "Unknown config action: wat. Choose show, path, or unset."],
   [["config", "show", "extra"], "Usage: ipfix config [show|path|unset]"],
+  [["config", "unset", "extra"], "Usage: ipfix config [show|path|unset]"],
   [["config", "show", "extra", "another"], "Usage: ipfix config [show|path|unset]"],
   [["api"], "Usage: ipfix api <path>"],
   [["api", "//other.example"], "API paths must be relative"],

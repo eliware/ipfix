@@ -24,7 +24,8 @@ function validateCommand(args, opts) {
   }
   if (command === "init" && args.length !== 2) return "Usage: ipfix init <url>";
   if (command === "config") {
-    if (args.length > 2) return "Usage: ipfix config [show|path|unset]";
+    if (args.length > 2 || (action === "unset" && value !== undefined))
+      return "Usage: ipfix config [show|path|unset]";
     if (action && !["show", "path", "unset"].includes(action)) {
       return `Unknown config action: ${action}. Choose show, path, or unset.`;
     }
