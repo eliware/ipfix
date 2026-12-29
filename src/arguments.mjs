@@ -38,7 +38,9 @@ function validateCommand(args, opts) {
   if (
     command === "events" &&
     opts.hours !== undefined &&
-    (!/^\d+(?:\.\d+)?$/.test(opts.hours) || Number(opts.hours) <= 0)
+    (!/^\d+(?:\.\d+)?$/.test(opts.hours) ||
+      !Number.isFinite(Number(opts.hours)) ||
+      Number(opts.hours) <= 0)
   )
     return `Invalid --hours value: ${opts.hours}. Use a positive number.`;
   if (command === "flows") {

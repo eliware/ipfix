@@ -48,8 +48,9 @@ export default async function streamEvents({
   try {
     while (true) {
       let idleTimeout;
+      const read = reader.read();
       const result = await Promise.race([
-        reader.read(),
+        read,
         new Promise((_, reject) => {
           idleTimeout = setTimeout(() => {
             controller.abort();

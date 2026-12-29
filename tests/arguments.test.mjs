@@ -37,6 +37,10 @@ test.each([
   [["api", "/api/%zz"], "API paths must stay within the configured API base URL"],
   [["events", "--hours", "nope"], "Invalid --hours value: nope. Use a positive number."],
   [["events", "--hours", "0"], "Invalid --hours value: 0. Use a positive number."],
+  [
+    ["events", "--hours", `${"9".repeat(400)}`],
+    `Invalid --hours value: ${"9".repeat(400)}. Use a positive number.`,
+  ],
   [["api", "/api/summary", "extra"], "Usage: ipfix api <path>"],
   [["flows", "get"], "Usage: ipfix flows get <id>"],
   [["flows", "get", "1", "--id", "2"], "Provide the flow ID once."],

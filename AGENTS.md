@@ -25,6 +25,8 @@ Run npm run audit for dependency checks.
 Run npm run format to format files.
 Run npm run format:check to check formatting.
 
+Run npm run pack to validate package contents.
+
 ## Security
 
 Keep credentials, secret values, private data, and runtime state out of Git.
