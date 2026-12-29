@@ -56,6 +56,25 @@ test("aborts event requests when response headers exceed the request timeout", a
   jest.useRealTimers();
 });
 
+test("cancels an event stream when it stays idle past the timeout", async () => {
+  jest.useFakeTimers();
+  const cancel = jest.fn();
+  const reader = { read: () => new Promise(() => {}), cancel };
+  const pending = streamEvents({
+    env: { IPFIX_URL: "https://api.example" },
+    fetchImpl: async () => ({ ok: true, body: { getReader: () => reader } }),
+    json: true,
+    printer: { log: jest.fn() },
+    opts: {},
+    config: { activeUrl: ({ env }) => ({ url: env.IPFIX_URL }) },
+  });
+  const assertion = expect(pending).rejects.toThrow("Event stream timed out");
+  await jest.advanceTimersByTimeAsync(15000);
+  await assertion;
+  expect(cancel).toHaveBeenCalled();
+  jest.useRealTimers();
+});
+
 test("prints human-readable event totals", async () => {
   const encoder = new TextEncoder();
   const values = [

@@ -47,7 +47,17 @@ export default async function streamEvents({
   let buffer = "";
   try {
     while (true) {
-      const { done, value } = await reader.read();
+      let timeout;
+      const result = await Promise.race([
+        reader.read(),
+        new Promise((_, reject) => {
+          timeout = setTimeout(
+            () => reject(new Error("Event stream timed out after 15 seconds")),
+            15000,
+          );
+        }),
+      ]).finally(() => clearTimeout(timeout));
+      const { done, value } = result;
       if (done) break;
       buffer += decoder.decode(value, { stream: true });
       const chunks = buffer.split("\n\n");

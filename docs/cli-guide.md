@@ -86,8 +86,7 @@ For example, `ipfix enrich --ip 192.0.2.10 --hours 2` requests enrichment for a 
 
 Each ordinary HTTP request waits no longer than 15 seconds for a response.
 The `events` command waits no longer than 15 seconds for response headers.
-After it receives headers, it reads the event stream until the server closes it or you stop the process.
-The CLI has no idle timeout after response headers. The stream can stay open while the server sends no events.
+After it receives headers, it reads the event stream until the server closes it or the stream stays idle for 15 seconds.
 The API chooses defaults for omitted filters.
 
 ## Output
