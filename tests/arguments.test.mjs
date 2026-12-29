@@ -29,6 +29,8 @@ test.each([
   [["api", "/api/%2e%2e/ready"], "API paths must stay within the configured API base URL"],
   [["api", "/api/%252e%252e/ready"], "API paths must stay within the configured API base URL"],
   [["api", "/api/%2e%2e%2fready"], "API paths must stay within the configured API base URL"],
+  [["api", "/api/.%2e/ready"], "API paths must stay within the configured API base URL"],
+  [["api", "/api/%2E%2e/ready"], "API paths must stay within the configured API base URL"],
   [["api", "/api/%2f%2fother"], "API paths must stay within the configured API base URL"],
   [["api", "/api/%zz"], "API paths must stay within the configured API base URL"],
   [["events", "--hours", "nope"], "Invalid --hours value: nope. Use a positive number."],

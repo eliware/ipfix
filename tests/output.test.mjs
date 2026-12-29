@@ -46,9 +46,9 @@ test("formats JSON, flow summaries, flow lists, status, and fallback values", ()
   expect(output.formatValue({ name: "x" }, {})).toContain('"name"');
 });
 
-test("renders templates from the full response when jq is also selected", () => {
+test("renders templates from the selected response when jq is also selected", () => {
   expect(
-    output.formatValue({ totals: { flows: 3 } }, { jq: ".totals", template: "{{totals.flows}}" }),
+    output.formatValue({ totals: { flows: 3 } }, { jq: ".totals", template: "{{flows}}" }),
   ).toBe("3");
 });
 

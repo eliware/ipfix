@@ -45,7 +45,7 @@ Read [AGENTS.md](AGENTS.md) and the [specifications index](specs/README.md) befo
 
 ## Testing
 
-Run `npm test` to run the repository validation stages.
+Run `npm test` to run the aggregate test suite. Run the lint, audit, format, format check, and pack commands separately.
 
 ## Troubleshooting
 

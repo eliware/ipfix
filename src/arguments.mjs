@@ -82,7 +82,8 @@ function hasInvalidApiPath(action) {
     path.includes("%") ||
     path.startsWith("//") ||
     path.includes("\\") ||
-    path.split("/").some((part) => part === "." || part === "..")
+    path.split("/").some((part) => part === "." || part === "..") ||
+    /(?:^|\/)(?:\.|%2e){2}(?:\/|$)/iu.test(action.split(/[?#]/, 1)[0])
   );
 }
 

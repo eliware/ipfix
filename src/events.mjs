@@ -47,16 +47,16 @@ export default async function streamEvents({
   let buffer = "";
   try {
     while (true) {
-      let timeout;
+      let idleTimeout;
       const result = await Promise.race([
         reader.read(),
         new Promise((_, reject) => {
-          timeout = setTimeout(
-            () => reject(new Error("Event stream timed out after 15 seconds")),
-            15000,
-          );
+          idleTimeout = setTimeout(() => {
+            controller.abort();
+            reject(new Error("Event stream timed out after 15 seconds"));
+          }, 15000);
         }),
-      ]).finally(() => clearTimeout(timeout));
+      ]).finally(() => clearTimeout(idleTimeout));
       const { done, value } = result;
       if (done) break;
       buffer += decoder.decode(value, { stream: true });
